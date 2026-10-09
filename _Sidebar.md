@@ -13,6 +13,7 @@
 *   [Learning from herself](learning)
 *   [Moods](moods)
 *   [Portrait](portrait)
+*   [Home automation](home)
 *   [Plugins](plugins)
 *   [Development](development)
 

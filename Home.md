@@ -15,7 +15,8 @@ Everything the README only touches on, one subject per page.
 *   [Learning from herself](learning): lessons, episodes, fact cleanup, calibration
 *   [Moods](moods)
 *   [Portrait](portrait): Live2D and VRM, looking and thinking
-*   [Plugins](plugins): stream chat, Minecraft, cron jobs, Discord
+*   [Home automation](home): Home Assistant on your own network, setup, what always asks, local devices
+*   [Plugins](plugins): stream chat, Minecraft, Home Assistant, cron jobs, Discord
 *   [Development](development): project structure, extras
 
 ***
@@ -59,6 +60,7 @@ Everything the README only touches on, one subject per page.
 *   Scheduled jobs she runs on her own, approved once, with writes fenced to folders you pick
 *   Remote access from Discord for the owner only, off until you switch it on, with approvals answered right in the chat
 *   Plays Minecraft: joins your world, works towards a goal, asks when something's unclear
+*   Runs your [smart home](home) through a Home Assistant on your own network, locks and garage doors always asking first
 *   Searchable archive of every conversation, which pruning never deletes
 *   Her reasoning kept per turn, with token confidence, review flags and a browser viewer
 *   Adaptive thinking: a deeper second look only when an answer comes out shaky
