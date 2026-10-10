@@ -14,6 +14,7 @@
 *   [Moods](moods)
 *   [Portrait](portrait)
 *   [Home automation](home)
+*   [Sysadmin](sysadmin)
 *   [Plugins](plugins)
 *   [Development](development)
 
