@@ -11,11 +11,13 @@ Everything the README only touches on, one subject per page.
 - [Email](email): checking, reading and searching your inbox, sending with your OK
 - [Vision](vision): looking at your screen, the webcam
 - [Reminders and alarms](reminders)
+- [Knowledge](knowledge): your notes, manuals and PDFs as something she can look things up in
 - [Memory](memory): facts, recall by meaning, the memory manager, conversation history
 - [Her reasoning](reasoning): thought log, token confidence, adaptive thinking, introspection
 - [Learning from herself](learning): lessons, episodes, fact cleanup, calibration
 - [Moods](moods): the moods file, intensity, quick feelings she shows for a moment
 - [Portrait](portrait): Live2D and VRM, looking and thinking
+- [Textures](textures): new clothes, irises and skin for her 3D model from UV templates, through ComfyUI
 - [Gestures](gestures): how her body moves, and writing your own
 - [Home automation](home): Home Assistant on your own network, setup, what always asks, local devices
 - [Sysadmin](sysadmin): looking after your machines, scheduled checks, other boxes over SSH, from your phone
