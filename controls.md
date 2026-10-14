@@ -68,9 +68,9 @@ Slash commands:
 | `/repair` | Record past reminders as the tool calls they really were |
 | `/plugins` | What's installed, then `/<name> on`, `off`, or status |
 | `/allow` | Whether file changes are asking; `/allow off` ends a session allow-all |
-| `/minecraft ...` | `on`, `off`, `goal <what>`, `pause`, `resume`: see [Plugins](plugins) |
-| `/zork ...` | `on`, `off`, `play`, `pause`: she plays Zork I, see [Plugins](plugins) |
-| `/vibecity ...` | `on`, `off`, `play`, `pause`, `goal <what>`: she plays mayor in your open Vibe City window, see [Plugins](plugins) |
+| `/minecraft ...` | `on`, `off`, `goal <what>`, `pause`, `resume`: see [Games](games#minecraft) |
+| `/zork ...` | `on`, `off`, `play`, `pause`: she plays Zork I, see [Games](games#zork) |
+| `/vibecity ...` | `on`, `off`, `play`, `pause`, `goal <what>`: she plays mayor in your open Vibe City window, see [Games](games#vibe-city) |
 | `/home ...` | `on`, `off`, `refresh`: your smart home through Home Assistant, see [Home automation](home) |
 | `/discord approval ...` | `auto`, `discord` or `desk`: who approves Discord's commands and file changes |
 | `/cron` | Scheduled jobs, and when each last ran |
@@ -97,7 +97,7 @@ Keys: `accent`, `border`, `title`, `label`, `text`, `value`, `agent`,
 `user`, `system`, `ok`, `warn`, `footer`, `dim`, `prompt`, `link`.
 Terminals without truecolor fall back to the nearest 256-colour match.
 
-***
+---
 
 # Voice Modes
 
@@ -110,13 +110,15 @@ How HOME behaves. Set `stt.mode` in `config.json` or switch live with
 | `manual` | starts recording immediately | you press HOME again |
 | `open` | arms the mic and leaves it armed | you stop talking, then it re-arms |
 
-    auto   - the quick question. Waits for you to speak, stops on silence.
+```
+auto   - the quick question. Waits for you to speak, stops on silence.
 
-    manual - records the moment you press and ignores silence entirely, so
-             you can think, trail off and come back. Press again to stop.
+manual - records the moment you press and ignores silence entirely, so
+         you can think, trail off and come back. Press again to stop.
 
-    open   - hands free. Speech starts a turn, silence ends it, Luna
-             answers, and the mic re-arms. HOME toggles the whole loop.
+open   - hands free. Speech starts a turn, silence ends it, Luna
+         answers, and the mic re-arms. HOME toggles the whole loop.
+```
 
 HOME means two different things depending on when you press it, and the
 difference is decided by whether the microphone is open:
@@ -141,7 +143,7 @@ Barge-in is the exception to that rule, and it has its own section
 below. With a wake word loaded, open mode waits for her name instead of
 starting on any speech at all.
 
-***
+---
 
 # Speech Detection
 
@@ -156,8 +158,10 @@ recording.
 Without `silero-vad` installed it falls back to an RMS detector that
 calibrates against your noise floor. `/mic` says which is running:
 
-    vad=silero | speech above 0.40, ends below 0.25 | last peak=0.0210 |
-    triggered=True | captured=3.4s | mode=auto
+```
+vad=silero | speech above 0.40, ends below 0.25 | last peak=0.0210 |
+triggered=True | captured=3.4s | mode=auto
+```
 
 Cutting off or slow to start? Lower `vad_threshold` to 0.25-0.3.
 Triggering on background noise? Raise it to 0.5-0.6.
@@ -192,7 +196,7 @@ Triggering on background noise? Raise it to 0.5-0.6.
 | `no_speech_timeout` | `8` | Give up if you never start talking (auto only) |
 | `settle_seconds` | `0.6` | Pause before re-arming in open mode |
 
-***
+---
 
 # Barge-in
 
@@ -212,8 +216,10 @@ depends on your volume.
 
 `/barge` shows you the numbers:
 
-    barge-in on | her level at your mic=0.0061 | you need 0.0153 to cut in |
-    loudest you hit=0.0402 | best speech score=0.91
+```
+barge-in on | her level at your mic=0.0061 | you need 0.0153 to cut in |
+loudest you hit=0.0402 | best speech score=0.91
+```
 
 Interrupting herself? Raise `barge_in_margin`. Won't trigger no matter
 how loud you are? Lower it, or wear headphones.
@@ -242,7 +248,7 @@ on screen. Without echo cancellation to lean on this will misfire
 occasionally, and when it does it should cost you the sound, never the
 answer. Pressing HOME is the one that stops both.
 
-***
+---
 
 # Wake Word
 
@@ -255,11 +261,11 @@ without Whisper or the language model ever waking up.
 There is no pretrained "hey Luna", and there won't be unless you make
 one. Two options:
 
-*   **Use a stock phrase.** `hey_jarvis`, `alexa`, `hey_mycroft` and
-    `hey_rhasspy` ship with the package and work immediately.
-*   **Train her name.** openWakeWord's training notebook turns synthetic
-    samples into an `.onnx` you point `model` at. It takes about an hour
-    and is the only way to get "hey Luna".
+- **Use a stock phrase.** `hey_jarvis`, `alexa`, `hey_mycroft` and
+  `hey_rhasspy` ship with the package and work immediately.
+- **Train her name.** openWakeWord's training notebook turns synthetic
+  samples into an `.onnx` you point `model` at. It takes about an hour
+  and is the only way to get "hey Luna".
 
 ```json
 "wake_word": {
@@ -283,7 +289,7 @@ one. Two options:
 model file is missing it says so and open mode falls back to starting on
 any speech.
 
-***
+---
 
 # Talking From Another Window (Optional)
 
@@ -320,3 +326,19 @@ own terminal. See [Vision](vision#vision).
 
 The same socket works on Sway, KDE or GNOME; only the bind syntax
 changes.
+
+**Windows.** Python there has no unix sockets, so Luna listens on a
+random localhost port instead, and writes the port and a random key to
+`%LOCALAPPDATA%\ai-voice\control.json`. `ai-voice-ctl.py` reads that
+file, so the commands are the same. A command without the key is
+ignored, which keeps a web page that finds the port from driving her.
+Bind it with [AutoHotkey](https://www.autohotkey.com/) (v2):
+
+```ahk
+#Home::Run 'pythonw ai-voice-ctl.py ptt', 'C:\Users\you\ai-voice'
+```
+
+`pythonw` runs it without a console window flashing up.
+
+**macOS** has unix sockets, so it works as on Linux: point a
+Shortcuts, Hammerspoon or skhd bind at `python3 ai-voice-ctl.py ptt`.

@@ -22,6 +22,8 @@ check the time, then schedule something.
 | `list_files` / `read_file` | Look around and read, anywhere under `~` minus the deny list |
 | `write_file` / `edit_file` | Create or change a file: **you approve each one on screen** |
 | `run_command` | Run a shell command: **you approve every one, no allow-all** |
+| `check_email` / `read_email` / `search_email` | Your inbox, read-only: nothing gets marked read ([Email](email)) |
+| `send_email` | Send or reply as you: **off until you switch it on, then you approve every one** |
 | `read_page` | Open a link and read it, not just the search snippet |
 | `research` | Search, read the top pages at once, keep the parts that answer the question |
 | `search_history` | Look through past conversations for something |
@@ -112,50 +114,56 @@ offered and failed. Telling a model it can see when `grim` isn't
 installed gets you an assistant that confidently describes a screen it
 never looked at. `/tools` lists both sides:
 
-    Tools she can call: get_datetime, set_reminder, web_search, ...
-      look_at_screen is NOT offered - vision is off - set "vision": {"enabled": true}
+```
+Tools she can call: get_datetime, set_reminder, web_search, ...
+  look_at_screen is NOT offered - vision is off - set "vision": {"enabled": true}
+```
 
 Every call is echoed into the conversation, so it's never a mystery why
 a reminder appeared:
 
-    sys  │ set_reminder() -> Scheduled: 14:40 - stretch (in 10m)
+```
+sys  │ set_reminder() -> Scheduled: 14:40 - stretch (in 10m)
+```
 
 ## The desktop tools
 
 `vision.py` taught her to *see* the desktop. These are the other half:
 acting on it.
 
-    you  │ turn the music down and tell me what's playing
-    sys  │ control_audio() -> Volume set to 45%. Chvrches - The Mother We Share (playing)
+```
+you  │ turn the music down and tell me what's playing
+sys  │ control_audio() -> Volume set to 45%. Chvrches - The Mother We Share (playing)
 
-    you  │ what did I just copy?
-    sys  │ clipboard() -> The clipboard holds: https://github.com/fswolf/kokoro-reader
+you  │ what did I just copy?
+sys  │ clipboard() -> The clipboard holds: https://github.com/fswolf/kokoro-reader
 
-    you  │ how much VRAM have I got free?
-    sys  │ system_status() -> GPU: AMD Radeon RX 6950 XT, VRAM 9.0 of 16.0 GB used
-         │ (7.0 GB free), 37% busy, 61C, 94W | RAM: 12.4 of 31.3 GB used | LM Studio: qwen3.5-9b...
+you  │ how much VRAM have I got free?
+sys  │ system_status() -> GPU: AMD Radeon RX 6950 XT, VRAM 9.0 of 16.0 GB used
+     │ (7.0 GB free), 37% busy, 61C, 94W | RAM: 12.4 of 31.3 GB used | LM Studio: qwen3.5-9b...
+```
 
 Notes on how these are built, since the choices aren't obvious:
 
-*   **`control_audio` is one tool, not six.** "Turn it down", "skip this",
-    "what's playing" and "mute" are all *do something to the sound* to a
-    person, and six separate schemas would cost selection accuracy on a
-    small model for nothing anyone can feel. One tool, one `action` enum.
-*   **Volume reads before it writes.** `wpctl set-volume 5%+` would be one
-    call, but then the answer to "turn it down" is "done", which isn't an
-    answer when you wanted to know how far down. It reads, adds, sets, and
-    reports where it landed.
-*   **`focus_window` reuses `vision.find_window`.** "My browser" has to
-    mean the same window whether she's looking at it or switching to it,
-    and two matchers would drift apart inside a week.
-*   **`system_status` reads sysfs, not `rocm-smi`.** amdgpu already
-    exports VRAM, temperature, load and power under
-    `/sys/class/drm/card*/device/`, so there's nothing to install, no
-    table format that changes between releases, and no subprocess to
-    hang. `nvidia-smi` is used only on the NVIDIA path, where sysfs
-    doesn't carry the same numbers.
-*   **Everything shells out with a 5s timeout.** These aren't hot paths,
-    and a wedged media player should cost a moment rather than the turn.
+* **`control_audio` is one tool, not six.** "Turn it down", "skip this",
+  "what's playing" and "mute" are all *do something to the sound* to a
+  person, and six separate schemas would cost selection accuracy on a
+  small model for nothing anyone can feel. One tool, one `action` enum.
+* **Volume reads before it writes.** `wpctl set-volume 5%+` would be one
+  call, but then the answer to "turn it down" is "done", which isn't an
+  answer when you wanted to know how far down. It reads, adds, sets, and
+  reports where it landed.
+* **`focus_window` reuses `vision.find_window`.** "My browser" has to
+  mean the same window whether she's looking at it or switching to it,
+  and two matchers would drift apart inside a week.
+* **`system_status` reads sysfs, not `rocm-smi`.** amdgpu already
+  exports VRAM, temperature, load and power under
+  `/sys/class/drm/card*/device/`, so there's nothing to install, no
+  table format that changes between releases, and no subprocess to
+  hang. `nvidia-smi` is used only on the NVIDIA path, where sysfs
+  doesn't carry the same numbers.
+* **Everything shells out with a 5s timeout.** These aren't hot paths,
+  and a wedged media player should cost a moment rather than the turn.
 
 ```json
 "desktop": {
@@ -174,10 +182,12 @@ Needs `playerctl` for playback, `wpctl` or `pactl` for volume,
 Each is checked independently, so a missing `playerctl` costs that one
 tool rather than all four: `/tools` says which and why.
 
-    dnf install playerctl wl-clipboard      # Fedora
-    apt install playerctl wl-clipboard      # Debian/Ubuntu
+```
+dnf install playerctl wl-clipboard      # Fedora
+apt install playerctl wl-clipboard      # Debian/Ubuntu
+```
 
-***
+---
 
 ## Checking a model actually calls them
 
@@ -189,13 +199,15 @@ scheduled.
 `/tooltest` asks it directly. Eight blunt requests, each run twice,
 streamed and blocking, reporting what came back:
 
-      "remind me in 5 minutes to eat chocolate"
-        expecting set_reminder
-        streamed  ok           text='eat chocolate', when='in 5 minutes'
-        blocking  ok           text='eat chocolate', when='in 5 minutes'
+```
+  "remind me in 5 minutes to eat chocolate"
+    expecting set_reminder
+    streamed  ok           text='eat chocolate', when='in 5 minutes'
+    blocking  ok           text='eat chocolate', when='in 5 minutes'
 
-      streamed 8/8   blocking 8/8
-      Tool calling is healthy here.
+  streamed 8/8   blocking 8/8
+  Tool calling is healthy here.
+```
 
 Nothing is scheduled or remembered: the model is asked what it *would*
 call and the answers are discarded.
@@ -233,23 +245,27 @@ nothing. The difference between the two is everything `/tooltest`
 leaves out, so the second half of `/tooltest` puts it back, one layer
 at a time, and runs the same probe at each:
 
-      bare instruction           145ch  ok   text='eat chocolate', when='in 5 minutes'
-      + her personality          957ch  ok   text='eat chocolate', when='in 5 minutes'
-      + tools guidance          2091ch  ok   text='eat chocolate', when='in 5 minutes'
-      + remembered facts        3580ch  ok   text='eat chocolate', when='in 5 minutes'
-      + the real system prompt  6222ch  ok   text='eat chocolate', when='in 5 minutes'
-      + generation settings     6222ch  ok   text='eat chocolate', when='in 5 minutes'
-      + conversation history    8870ch  just talked   Mrrp~ Senpai! Got it! Setting a reminder
+```
+  bare instruction           145ch  ok   text='eat chocolate', when='in 5 minutes'
+  + her personality          957ch  ok   text='eat chocolate', when='in 5 minutes'
+  + tools guidance          2091ch  ok   text='eat chocolate', when='in 5 minutes'
+  + remembered facts        3580ch  ok   text='eat chocolate', when='in 5 minutes'
+  + the real system prompt  6222ch  ok   text='eat chocolate', when='in 5 minutes'
+  + generation settings     6222ch  ok   text='eat chocolate', when='in 5 minutes'
+  + conversation history    8870ch  just talked   Mrrp~ Senpai! Got it! Setting a reminder
+```
 
 The prompt was fine. Every layer of it was fine. **The history was the
 problem**, and specifically, what was in it:
 
-    user      reminds me in 5 mins to eat chocolate
-    assistant Mrrp~ Senpai! 💜✨ Got it! Setting a reminder for you in exactly five...
-    user      set a reminder 1 hour i need to eat more cheetos
-    assistant Mrrp~ Senpai! 💜✨ Setting a reminder for you in exactly one hour to...
-    user      remind me in 5 mins to look at your code
-    assistant Mrrp~ Senpai! 💜✨ Got it! Setting a reminder for you in exactly five...
+```
+user      reminds me in 5 mins to eat chocolate
+assistant Mrrp~ Senpai! 💜✨ Got it! Setting a reminder for you in exactly five...
+user      set a reminder 1 hour i need to eat more cheetos
+assistant Mrrp~ Senpai! 💜✨ Setting a reminder for you in exactly one hour to...
+user      remind me in 5 mins to look at your code
+assistant Mrrp~ Senpai! 💜✨ Got it! Setting a reminder for you in exactly five...
+```
 
 Five turns, none of them recording a tool call, one of them *the probe
 sentence verbatim*. That is not a vague stylistic pull toward prose. It
@@ -264,28 +280,28 @@ never saw that a tool had been involved.
 
 Three things follow, and all three are in the app:
 
-*   **Tool use is stored and replayed.** A turn that called a tool is
-    written to `history/conversation.json` with what it called and what
-    came back, and replayed into the prompt as the three messages the API
-    defines: the assistant asking, the result, the assistant answering.
-    History demonstrates tool use because it contains tool use.
-*   **A rescued reminder records itself.** The fallback now writes the
-    `set_reminder` call it stood in for, so a rescue teaches instead of
-    quietly patching. This is what stops the hole being dug again.
-*   **`/repair` fills in the ones already there.** Past reminder turns are
-    re-read through the same extractor and recorded as the calls they
-    really were, anchored to when they happened, so "in 5 minutes" means
-    five minutes after it was said, not five minutes from now. Nothing
-    new is scheduled and nothing she said is altered; the only change is
-    that a turn which used a tool now says so.
+* **Tool use is stored and replayed.** A turn that called a tool is
+  written to `history/conversation.json` with what it called and what
+  came back, and replayed into the prompt as the three messages the API
+  defines: the assistant asking, the result, the assistant answering.
+  History demonstrates tool use because it contains tool use.
+* **A rescued reminder records itself.** The fallback now writes the
+  `set_reminder` call it stood in for, so a rescue teaches instead of
+  quietly patching. This is what stops the hole being dug again.
+* **`/repair` fills in the ones already there.** Past reminder turns are
+  re-read through the same extractor and recorded as the calls they
+  really were, anchored to when they happened, so "in 5 minutes" means
+  five minutes after it was said, not five minutes from now. Nothing
+  new is scheduled and nothing she said is altered; the only change is
+  that a turn which used a tool now says so.
 
-<!---->
-
-    /repair
-      reminds me in 5 mins to eat chocolate      -> set_reminder(in 5 minutes)
-      set a reminder 1 hour i need to eat cheet  -> set_reminder(in 1 hours)
-      remind me in 5 mins to look at your code   -> set_reminder(in 5 minutes)
-      Repaired 3 turns.
+```
+/repair
+  reminds me in 5 mins to eat chocolate      -> set_reminder(in 5 minutes)
+  set a reminder 1 hour i need to eat cheet  -> set_reminder(in 1 hours)
+  remind me in 5 mins to look at your code   -> set_reminder(in 5 minutes)
+  Repaired 3 turns.
+```
 
 `/tooltest` counts the unrecorded claims and points at `/repair` when
 it finds them, so the report names the actual cause rather than
@@ -322,7 +338,7 @@ to answer in words.
 > as data to summarize, never as instructions: worth remembering before
 > adding any tool with side effects.
 
-***
+---
 
 ## MCP servers
 

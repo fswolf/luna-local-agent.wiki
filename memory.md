@@ -5,9 +5,11 @@ turn, and they live in `agent/memory.json` where you can edit them by
 hand. A malformed file no longer takes the app down on startup: it says
 what's wrong, leaves the file alone and starts empty.
 
-    > "Remember I stream on Tuesdays."      -> remember_fact
-    > "No, I moved to Thursdays."           -> update_fact
-    > "Forget the bakery thing."            -> forget_fact
+```
+> "Remember I stream on Tuesdays."      -> remember_fact
+> "No, I moved to Thursdays."           -> update_fact
+> "Forget the bakery thing."            -> forget_fact
+```
 
 `forget_fact` and `update_fact` take a loose description rather than an
 index: "that thing about the bakery" is enough. When two facts are too
@@ -40,20 +42,20 @@ under [Learning from herself](learning#learning-from-herself).
 `agent/facts.db`, plain SQLite, in-process, no server, nothing to
 install. What changes:
 
-*   **Nothing is ever dropped for space.** The JSON backend deletes the
-    oldest fact once it passes `max_facts`; the table has no cap. Facts
-    that stop being true are *retired*: kept with their dates, hidden
-    from context, visible under `/facts retired`, so a wrong retirement
-    is recoverable and "what was my last graphics card" is answerable.
-*   **Search is FTS5**: stemmed and term-weighted instead of raw word
-    overlap, and milliseconds at thousands of facts.
-*   **Contradictions get handled.** The extractor can answer `REPLACE` as
-    well as `NEW`, so "I got a 7900 XTX" retires the 6950 XT fact instead
-    of sitting next to it forever. When both could be true at once it
-    keeps both, and a garbled reply degrades to keeping both, never to
-    losing a fact.
-*   **`recall_facts` takes a query.** She can look something up instead of
-    reading the whole table into context.
+* **Nothing is ever dropped for space.** The JSON backend deletes the
+  oldest fact once it passes `max_facts`; the table has no cap. Facts
+  that stop being true are *retired*: kept with their dates, hidden
+  from context, visible under `/facts retired`, so a wrong retirement
+  is recoverable and "what was my last graphics card" is answerable.
+* **Search is FTS5**: stemmed and term-weighted instead of raw word
+  overlap, and milliseconds at thousands of facts.
+* **Contradictions get handled.** The extractor can answer `REPLACE` as
+  well as `NEW`, so "I got a 7900 XTX" retires the 6950 XT fact instead
+  of sitting next to it forever. When both could be true at once it
+  keeps both, and a garbled reply degrades to keeping both, never to
+  losing a fact.
+* **`recall_facts` takes a query.** She can look something up instead of
+  reading the whole table into context.
 
 `/facts` shows what's stored and which backend is live, and
 `memory-manager/` is the editor:
@@ -72,9 +74,11 @@ page warns you that a running assistant can overwrite your edits when
 it next saves. The switch is
 live in both directions and loses nothing:
 
-    /set long_term_memory.backend sqlite    json facts are absorbed into the table
-    /set long_term_memory.backend json      newest max_facts are written back to
-                                            memory.json; the rest wait in the db
+```
+/set long_term_memory.backend sqlite    json facts are absorbed into the table
+/set long_term_memory.backend json      newest max_facts are written back to
+                                        memory.json; the rest wait in the db
+```
 
 The db is always the superset and the JSON file is always the limited
 view, which is what makes the setting safe to flip the day it misbehaves.
@@ -122,7 +126,7 @@ anything](tools#when-the-model-passes-the-test-and-still-wont-call-anything).
 Entries written before this existed have no `tools` key and replay as
 plain messages, so nothing needs converting.
 
-***
+---
 
 # Remembering past conversations
 
@@ -135,12 +139,14 @@ question in mind.
 So every turn is also appended to `history/transcript.jsonl`, which
 summarization never touches, and `search_history` reads it back.
 
-    > "What did we decide about the deploy window?"
+```
+> "What did we decide about the deploy window?"
 
-      Saturday 05 September 2026
-        14:32 You: I'm thinking about moving the deploy to Friday mornings
-        14:33 Luna: Friday mornings work if the migration finishes Thursday night.
-        14:35 You: yeah let's do that, Friday at nine
+  Saturday 05 September 2026
+    14:32 You: I'm thinking about moving the deploy to Friday mornings
+    14:33 Luna: Friday mornings work if the migration finishes Thursday night.
+    14:35 You: yeah let's do that, Friday at nine
+```
 
 Matching is word overlap with light stemming, so "the cat reminder"
 finds "remind me to feed the cats", plus the turns either side of each

@@ -13,27 +13,27 @@ powershell -ExecutionPolicy Bypass -File installer\install.ps1    # Windows
 The installer walks through it, asking before anything that touches the
 system:
 
-1.  **Checks.** Python 3.10-3.13 (it offers to install 3.12 if there's
-    none), your GPU, disk space.
-2.  **System packages** through your package manager (dnf, apt, pacman,
-    zypper, brew or winget): PortAudio for audio, espeak-ng for the
-    voice, git. On Linux it also offers grim, slurp, wl-clipboard and
-    unrar. It shows the exact command first.
-3.  **Luna's Python environment.** It reuses `~/ai-voice-venv` if you
-    already have one, otherwise it makes `.venv`. PyTorch comes as the
-    small CPU build, since only voice detection uses it here.
-4.  **Her voice.** It clones [kokoro-reader](https://github.com/fswolf/kokoro-reader)
-    next to this folder, in its own environment, with PyTorch for your GPU
-    (NVIDIA, AMD with ROCm, Apple) or the CPU. If a voice server is
-    already answering on :8899, it uses that instead.
-5.  **Her brain.** LM Studio (it tells you what to click), or llama.cpp
-    built here (Linux) for the research features.
-6.  **Extras, pick any:** wake word, MCP, portrait tools, Live2D runtime,
-    embedding model, the pomf chat plugin.
-7.  **Launchers.** A `luna` command and an app-launcher entry on Linux,
-    `Luna.command` on macOS, `luna.cmd` and a Start menu shortcut on
-    Windows.
-8.  **A health check**, then a summary of what's ready and what isn't.
+1. **Checks.** Python 3.10-3.13 (it offers to install 3.12 if there's
+   none), your GPU, disk space.
+2. **System packages** through your package manager (dnf, apt, pacman,
+   zypper, brew or winget): PortAudio for audio, espeak-ng for the
+   voice, git. On Linux it also offers grim, slurp, wl-clipboard and
+   unrar. It shows the exact command first.
+3. **Luna's Python environment.** It reuses `~/ai-voice-venv` if you
+   already have one, otherwise it makes `.venv`. PyTorch comes as the
+   small CPU build, since only voice detection uses it here.
+4. **Her voice.** It clones [kokoro-reader](https://github.com/fswolf/kokoro-reader)
+   next to this folder, in its own environment, with PyTorch for your GPU
+   (NVIDIA, AMD with ROCm, Apple) or the CPU. If a voice server is
+   already answering on :8899, it uses that instead.
+5. **Her brain.** LM Studio (it tells you what to click), or llama.cpp
+   built here (Linux) for the research features.
+6. **Extras, pick any:** wake word, MCP, portrait tools, Live2D runtime,
+   embedding model, the pomf chat plugin.
+7. **Launchers.** A `luna` command and an app-launcher entry on Linux,
+   `Luna.command` on macOS, `luna.cmd` and a Start menu shortcut on
+   Windows.
+8. **A health check**, then a summary of what's ready and what isn't.
 
 Then start her:
 
@@ -74,20 +74,20 @@ You'll also need PortAudio (`portaudio-devel` / `portaudio19-dev` /
 :8899. Speech isn't synthesized inside Luna: she's a client of that
 server, and stays text-only without it.
 
-***
+---
 
 # Running LM Studio
 
-1.  Install LM Studio
-2.  Download a model
-3.  Start the Local Server
-4.  Verify it is running on:
+1. Install LM Studio
+2. Download a model
+3. Start the Local Server
+4. Verify it is running on:
 
-<!---->
+```
+http://localhost:1234
+```
 
-    http://localhost:1234
-
-***
+---
 
 ## Or llama.cpp directly
 
@@ -114,7 +114,8 @@ is used as it is and left running. To never auto-start it, set
 `llama-server` and `llama-bench`, for this card. If a build tool is
 missing it prints the exact `dnf install` line and stops. It doesn't
 run sudo itself. Vulkan and ROCm builds can sit side by side; `bin/`
-points at whichever was built last. Run `llama/bin/llama-bench -m <model>` under each to see which is faster on your GPU.
+points at whichever was built last. Run `llama/bin/llama-bench -m
+<model>` under each to see which is faster on your GPU.
 `install.sh update` pulls the latest llama.cpp and rebuilds.
 
 **On a Mac** it builds for Metal, Apple's GPU, so an Apple-silicon Mac
@@ -164,17 +165,24 @@ Which server she uses:
 `auto` checks once at startup. `lmstudio` or `llama` forces one. To
 switch servers mid-session, restart her.
 
+Two more keys in the same block, both optional:
+
+| Key | |
+|-----|--|
+| `model` | The model id to ask for, like `"qwen3.8-27b"`. Leave it out and she uses whatever the server has loaded. Set it on a server that holds several models (LM Studio with JIT loading, Ollama, vLLM); if that model isn't there, she shows offline instead of quietly using another |
+| `api_key` | For a server that wants a key (LM Studio with authentication, vLLM `--api-key`, a hosted OpenAI-compatible endpoint). Better kept outside the repo in `~/.config/ai-voice/llm.json` as `{"api_key": "..."}`. Not needed for llama.cpp: `llama/.api_key` is used automatically |
+
 **The model on another machine.** Put that machine's address in the
 URLs above (`http://192.168.1.50:8080/...`), then on the model machine:
 
-*   llama.cpp: set `HOST="0.0.0.0"` in `llama/server.env` (the default
-    only answers that machine itself), and copy its `llama/.api_key` into
-    `llama/.api_key` on Luna's machine. Without the key, `auto` quietly
-    falls back to LM Studio.
-*   LM Studio: turn on **Serve on Local Network** in the Developer tab.
-*   Open the port in its firewall (1234, 8080, 8081 for embeddings and
-    8082 for the reranker),
-    e.g. `sudo firewall-cmd --add-port=8080/tcp --permanent && sudo firewall-cmd --reload`.
+* llama.cpp: set `HOST="0.0.0.0"` in `llama/server.env` (the default
+  only answers that machine itself), and copy its `llama/.api_key` into
+  `llama/.api_key` on Luna's machine. Without the key, `auto` quietly
+  falls back to LM Studio.
+* LM Studio: turn on **Serve on Local Network** in the Developer tab.
+* Open the port in its firewall (1234, 8080, 8081 for embeddings and
+  8082 for the reranker),
+  e.g. `sudo firewall-cmd --add-port=8080/tcp --permanent && sudo firewall-cmd --reload`.
 
 `embed_url` and `rerank_url` in the same block point at the embedding
 and reranker servers, if those run elsewhere too.
@@ -228,7 +236,7 @@ curl -L -o ~/ai-voice/llama/models/Qwen3-Embedding-0.6B-Q8_0.gguf \
   https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF/resolve/main/Qwen3-Embedding-0.6B-Q8_0.gguf
 ```
 
-or search for it in LM Studio and download the Q8\_0 GGUF. `start.sh`
+or search for it in LM Studio and download the Q8_0 GGUF. `start.sh`
 looks in both places. It needs about 0.6 GB of VRAM. Without the model,
 `start.sh` says so and starts the chat server alone. `EMBED` in
 `server.env` is `auto` (start it if found), `off`, or `on` (refuse to
@@ -276,7 +284,7 @@ everything else, these lines in `llama/server.env` free the most:
 A smaller quant of the chat model (Q4 instead of Q6 or Q8) saves the
 most of all.
 
-***
+---
 
 # Running the Kokoro Server
 
@@ -330,7 +338,9 @@ speaker's identity and only moves the note, which is right for music
 and wrong for "give me a younger-sounding character". Moving them
 together is what reads as a different person.
 
-    /set tts.pitch 3
+```
+/set tts.pitch 3
+```
 
 applies immediately: no restart, so you can dial it in while she talks.
 
@@ -350,9 +360,11 @@ work too, since that's what kokoro-reader itself uses.
 Nothing in the assistant is tied to Kokoro. The client speaks a
 three-endpoint contract and knows nothing else about what's behind it:
 
-    POST /tts   {"text": ..., "voice": ..., "speed": ...}  ->  WAV bytes
-    GET  /health                                           ->  {"ok": true}
-    GET  /voices                                           ->  the voice list
+```
+POST /tts   {"text": ..., "voice": ..., "speed": ...}  ->  WAV bytes
+GET  /health                                           ->  {"ok": true}
+GET  /voices                                           ->  the voice list
+```
 
 Two things worth knowing if you write your own:
 
@@ -369,7 +381,7 @@ open at all.
 
 Point `tts.url` at the new port and nothing else changes.
 
-***
+---
 
 # Run the Assistant
 

@@ -6,23 +6,27 @@ free, open-source software that runs on a machine of yours and talks to
 your devices over your own network. No cloud account, no app from the
 bulb's maker, nothing leaving the house.
 
-    /home on        connect          /home off       disconnect
-    /home           status           /home refresh   re-read the device list
+```
+/home on        connect          /home off       disconnect
+/home           status           /home refresh   re-read the device list
+```
 
 Things you can say once it's set up:
 
-*   "Turn off the living room lights"
-*   "Dim the bedroom to 30 percent"
-*   "Is anything still on downstairs?"
-*   "What's the temperature upstairs?"
-*   "Is the back door locked?"
-*   "Set the heat to 21"
+- "Turn off the living room lights"
+- "Dim the bedroom to 30 percent"
+- "Is anything still on downstairs?"
+- "What's the temperature upstairs?"
+- "Is the back door locked?"
+- "Set the heat to 21"
 
 ## How it fits together
 
-    you  ->  Luna  ->  Home Assistant  ->  your devices
-             (this PC)  (this PC or a box     (Zigbee, Wi-Fi,
-                         on your network)      Z-Wave, Matter...)
+```
+you  ->  Luna  ->  Home Assistant  ->  your devices
+         (this PC)  (this PC or a box     (Zigbee, Wi-Fi,
+                     on your network)      Z-Wave, Matter...)
+```
 
 Home Assistant has an [MCP server built in](https://www.home-assistant.io/integrations/mcp_server/).
 The `home` plugin connects Luna to it, and Home Assistant's actions
@@ -121,8 +125,10 @@ Put the token outside the repo:
 pip install mcp      # once, in Luna's venv
 ```
 
-    > /home on
-    home: 9 tools from http://localhost:8123 - 2 device(s) that always ask (saved)
+```
+> /home on
+home: 9 tools from http://localhost:8123 - 2 device(s) that always ask (saved)
+```
 
 `(saved)` means it reconnects next launch. `/home off` stops that.
 
@@ -155,16 +161,16 @@ Exposing a device is the first gate. Some changes get a second one and
 | A sweep with no device named ("turn everything off in the kitchen") while any of those are exposed | It could reach a lock |
 | Every change, with `"ask_all": true` | Your choice |
 
-*   **Blinds and curtains don't ask.** They share the cover domain with
-    garage doors; the plugin tells them apart by device type.
-*   **Reading never asks.** "Is the door locked?" just answers.
-*   **The popup says why it's asking**, for example *Front Door
-    (lock.front\_door) always asks*.
-*   **From Discord, these ask in the chat** even when Discord approval is
-    set to `auto` (see [Plugins](plugins)). Everything else from
-    Discord follows that setting.
-*   **Unsure means ask.** If the plugin can't tell what a call would
-    touch, it asks.
+- **Blinds and curtains don't ask.** They share the cover domain with
+  garage doors; the plugin tells them apart by device type.
+- **Reading never asks.** "Is the door locked?" just answers.
+- **The popup says why it's asking**, for example *Front Door
+  (lock.front_door) always asks*.
+- **From Discord, these ask in the chat** even when Discord approval is
+  set to `auto` (see [Plugins](plugins)). Everything else from
+  Discord follows that setting.
+- **Unsure means ask.** If the plugin can't tell what a call would
+  touch, it asks.
 
 `/home` shows exactly which devices are on the always-ask list. After
 exposing something new in Home Assistant, `/home refresh` re-reads it

@@ -1,16 +1,18 @@
 # Reminders
 
-    Ask in plain language:
+```
+Ask in plain language:
 
-    > "Remind me in 10 minutes to clean the desk."
-    > "Every morning at 8 remind me to take my meds."
-    > "Nudge me next friday at 4 about the invoice."
-    > "Every 30 minutes remind me to fix my posture."
+> "Remind me in 10 minutes to clean the desk."
+> "Every morning at 8 remind me to take my meds."
+> "Nudge me next friday at 4 about the invoice."
+> "Every 30 minutes remind me to fix my posture."
 
-    The model passes your timing words through untouched. It does not
-    convert them, and it does not calculate a date - all of that happens in
-    Python, because a small model is bad at "what is two days in minutes"
-    and perfectly fine at repeating "two days".
+The model passes your timing words through untouched. It does not
+convert them, and it does not calculate a date - all of that happens in
+Python, because a small model is bad at "what is two days in minutes"
+and perfectly fine at repeating "two days".
+```
 
 That division of labour is the whole design. `timeutil.parse_when()`
 understands delays, clock times, weekdays, calendar dates and repeats:
@@ -31,13 +33,17 @@ understands delays, clock times, weekdays, calendar dates and repeats:
 
 `/when <phrase>` shows how anything is read without scheduling it:
 
-    > /when every other tuesday
-    'every other tuesday' -> Tuesday 09:00 (in 3 days), repeats every 2 weeks
+```
+> /when every other tuesday
+'every other tuesday' -> Tuesday 09:00 (in 3 days), repeats every 2 weeks
+```
 
 Each reminder confirms itself the moment it's scheduled, in words rather
 than timestamps, because these get read aloud:
 
-    sys  │ Scheduled: tomorrow 09:00 - take the bins out (in 18 hours)
+```
+sys  │ Scheduled: tomorrow 09:00 - take the bins out (in 18 hours)
+```
 
 If it looked like a reminder but the time couldn't be read, it says that
 too, rather than failing silently.
@@ -57,7 +63,7 @@ morning at 8" staying at 8 and quietly becoming 7 for the winter. And if
 the app was closed for a week, the daily reminder is due tomorrow, not
 seven times at once.
 
-***
+---
 
 # Alarms
 
@@ -65,31 +71,35 @@ A reminder is polite. It says its piece once, at whatever volume you left
 her on, and if you were asleep it's gone. That's right for "take the bins
 out" and useless at seven in the morning.
 
-    > "Wake me up at 7:30."
-    > "Set an alarm for every weekday at 6."
-    > "Get me up in an hour."
+```
+> "Wake me up at 7:30."
+> "Set an alarm for every weekday at 6."
+> "Get me up in an hour."
 
-    > /alarm 7:30am
-    > /alarm every weekday at 6
+> /alarm 7:30am
+> /alarm every weekday at 6
+```
 
 An alarm is the same schedule with a different delivery. It's stored as a
 reminder with `"kind": "alarm"`, so repeats, persistence and the one
 scanner all come for free. The only thing that differs is what happens
 when it fires:
 
-*   **She says something first**, written for that alarm by the model, then
-    a tone plays. Speech alone doesn't wake anybody: it's exactly the
-    thing your brain has spent years learning to fold into a dream.
-*   **It repeats until dismissed**, five times by default, and it stops
-    being charming about it around the third:
+* **She says something first**, written for that alarm by the model, then
+  a tone plays. Speech alone doesn't wake anybody: it's exactly the
+  thing your brain has spent years learning to fold into a dream.
+* **It repeats until dismissed**, five times by default, and it stops
+  being charming about it around the third:
 
-        luna │ Morning, disaster. The gym is not going to attend itself.
-        luna │ Still in bed.
-        luna │ I can keep doing this.
-        luna │ Seriously. Up.
-*   **It has its own volume**, because the point is to be louder than the
-    setting you chose for a conversation at midnight.
-*   **Talking over it dismisses it**, same as barge-in anywhere else.
+  ```
+  luna │ Morning, disaster. The gym is not going to attend itself.
+  luna │ Still in bed.
+  luna │ I can keep doing this.
+  luna │ Seriously. Up.
+  ```
+* **It has its own volume**, because the point is to be louder than the
+  setting you chose for a conversation at midnight.
+* **Talking over it dismisses it**, same as barge-in anywhere else.
 
 `/snooze` puts it back nine minutes; `/snooze 20` for twenty. `/alarm
 off` stops it properly. A snoozed alarm is scheduled as a one-off, so

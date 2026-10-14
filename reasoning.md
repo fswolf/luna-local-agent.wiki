@@ -34,12 +34,14 @@ that is where "I shouldn't guess the time, I have `get_datetime`" is
 written. Each run is stored separately and labelled with what it went
 on to do:
 
-    ── round 1 of 2 · then called web_search({"query": "weather tonight"}) ──
-    He's asking about something I can't know. I should search rather than
-    make it up...
+```
+── round 1 of 2 · then called web_search({"query": "weather tonight"}) ──
+He's asking about something I can't know. I should search rather than
+make it up...
 
-    ── round 2 of 2 · then answered ──
-    Got results. The first one answers it directly, so I'll just...
+── round 2 of 2 · then answered ──
+Got results. The first one answers it directly, so I'll just...
+```
 
 A think block that never closes is kept too, and flagged with why:
 `[cut off - the model ran out of tokens…]` or `[cut off - you pressed
@@ -83,63 +85,63 @@ paragraph, cuts from the front at a sentence boundary, never the back.
 
 Along the top:
 
-*   **flags**: a rule-based review of every turn, run as it's
-    recorded. Not a model's opinion of itself; each one is a check you
-    can repeat by eye, and a flag means *look at this one*, never *this
-    was wrong*:
+* **flags**: a rule-based review of every turn, run as it's
+  recorded. Not a model's opinion of itself; each one is a check you
+  can repeat by eye, and a flag means *look at this one*, never *this
+  was wrong*:
 
-    | flag | what was seen |
-    |---|---|
-    | promised a tool | the thinking names a tool she never called: "I'll set that for you", nothing scheduled |
-    | guessed | the thinking admits it doesn't know, no tool was called, and the answer doesn't say so |
-    | did date math | a date or duration worked out in the scratchpad instead of asking `get_datetime` / `time_until` |
-    | leaked | the answer reads like the scratchpad ("Okay, the user wants…") or contains a `<think` tag |
-    | tool failed | a tool result that reads as an error, shown with its first line |
-    | no answer | the "I got tangled up" fallback went out |
-    | cut off | the think block never closed |
-    | broke character | the answer says "as an AI", "language model", "I don't have feelings": the small-model regression that shows up when the context gets crowded |
+  | flag | what was seen |
+  |---|---|
+  | promised a tool | the thinking names a tool she never called: "I'll set that for you", nothing scheduled |
+  | guessed | the thinking admits it doesn't know, no tool was called, and the answer doesn't say so |
+  | did date math | a date or duration worked out in the scratchpad instead of asking `get_datetime` / `time_until` |
+  | leaked | the answer reads like the scratchpad ("Okay, the user wants…") or contains a `<think` tag |
+  | tool failed | a tool result that reads as an error, shown with its first line |
+  | no answer | the "I got tangled up" fallback went out |
+  | cut off | the think block never closed |
+  | broke character | the answer says "as an AI", "language model", "I don't have feelings": the small-model regression that shows up when the context gets crowded |
 
-    Each flag that has fired is a chip under the search box with its
-    count; click one to see only those turns.
+  Each flag that has fired is a chip under the search box with its
+  count; click one to see only those turns.
 
-    The checks that read *behaviour* (was a tool called, did the answer
-    hedge, did a result come back as an error) are stronger evidence
-    than the ones that read the *thinking*. A scratchpad is the model's
-    own account of itself, and models do things their stated reasoning
-    never mentions. Treat it as a witness statement; the tool calls and
-    arguments are the physical evidence. The checks are a list
-    (`thoughtlog.CHECKS`) and `review()` takes which to run and which
-    tools count as date tools, so another agent with a different tool
-    set or a different persona gets a review that fits it.
-*   **filters**: all / used tools / voice / reminders / starred /
-    flagged, and a click on any day heading narrows to that day. Once
-    more than one model has answered, a row of model chips appears with
-    each one's turn count and flag rate ("which model lies less", as a
-    number from your own turns) and clicking one filters to it.
-    *Flagged* is the one to have open after a stream; the *cut off* flag
-    chip is the one for tuning `max_tokens`.
-*   **★ and a note** on each turn. Star the ones worth coming back to:
-    *clear* leaves starred turns alone, and the note box under a turn is
-    the one editable thing on the page: yours, next to hers.
-*   **~tokens**, from the length of the think block, against
-    `generation.max_tokens`. It turns amber past 60%, which is the
-    warning you get *before* the next long question comes back empty.
-*   **the numbers**: median scratchpad length and turn time, how many
-    turns used tools, how many were cut off. The cut-off share turns
-    amber past 15% and says what to change: that is the sign that
-    `generation.reasoning` is set higher than `max_tokens` leaves room
-    for, and you otherwise only find it out one empty reply at a time.
-*   **search**, across the thinking, what you said and what she said:
-    `/` focuses it, `Esc` clears it.
-*   **live**: on the first page with no filter, the list refreshes
-    itself every few seconds without closing whatever you have open, so
-    it can sit on a second monitor and show what she was thinking as she
-    says it.
-*   **copy as text** puts the whole trace, flags included, on the
-    clipboard for pasting into something that can tell you what went
-    wrong; **export** downloads the lot as JSON lines.
-*   keys: `j`/`k` move, `s` stars, `n` jumps to the note, `/` searches,
-    `Esc` clears, `[`/`]` page.
+  The checks that read *behaviour* (was a tool called, did the answer
+  hedge, did a result come back as an error) are stronger evidence
+  than the ones that read the *thinking*. A scratchpad is the model's
+  own account of itself, and models do things their stated reasoning
+  never mentions. Treat it as a witness statement; the tool calls and
+  arguments are the physical evidence. The checks are a list
+  (`thoughtlog.CHECKS`) and `review()` takes which to run and which
+  tools count as date tools, so another agent with a different tool
+  set or a different persona gets a review that fits it.
+* **filters**: all / used tools / voice / reminders / starred /
+  flagged, and a click on any day heading narrows to that day. Once
+  more than one model has answered, a row of model chips appears with
+  each one's turn count and flag rate ("which model lies less", as a
+  number from your own turns) and clicking one filters to it.
+  *Flagged* is the one to have open after a stream; the *cut off* flag
+  chip is the one for tuning `max_tokens`.
+* **★ and a note** on each turn. Star the ones worth coming back to:
+  *clear* leaves starred turns alone, and the note box under a turn is
+  the one editable thing on the page: yours, next to hers.
+* **~tokens**, from the length of the think block, against
+  `generation.max_tokens`. It turns amber past 60%, which is the
+  warning you get *before* the next long question comes back empty.
+* **the numbers**: median scratchpad length and turn time, how many
+  turns used tools, how many were cut off. The cut-off share turns
+  amber past 15% and says what to change: that is the sign that
+  `generation.reasoning` is set higher than `max_tokens` leaves room
+  for, and you otherwise only find it out one empty reply at a time.
+* **search**, across the thinking, what you said and what she said:
+  `/` focuses it, `Esc` clears it.
+* **live**: on the first page with no filter, the list refreshes
+  itself every few seconds without closing whatever you have open, so
+  it can sit on a second monitor and show what she was thinking as she
+  says it.
+* **copy as text** puts the whole trace, flags included, on the
+  clipboard for pasting into something that can tell you what went
+  wrong; **export** downloads the lot as JSON lines.
+* keys: `j`/`k` move, `s` stars, `n` jumps to the note, `/` searches,
+  `Esc` clears, `[`/`]` page.
 
 Records can be deleted (that is what a review is for) but not edited.
 What the model thought is what it thought.
@@ -173,18 +175,18 @@ sure of, the two runners-up. That isn't her account of herself; it's
 measured, and it's the most direct look at her internal state this
 setup gets. The viewer shows it three ways:
 
-*   **"N% sure"** on each turn: the average probability of the reply's
-    tokens. It turns amber under 60%. The **confidence** filter lists
-    only the turns that have this data.
-*   **Her reply, token by token**, coloured by how sure she was of each
-    piece: plain at 90%+, faint at 60-90%, amber at 30-60%, red under
-    30%. Hover or tap a token to see what she nearly said instead and how
-    likely it was. "around **March** 2024", with *June* at 81% beside it,
-    is the difference between knowing and guessing. Her thinking can be
-    shown the same way, round by round.
-*   **The low confidence flag**: three or more tokens in a row under 30%
-    in the reply, quoted, with the lowest probability. Only the reply
-    counts; a scratchpad trying out phrasings is meant to wander.
+* **"N% sure"** on each turn: the average probability of the reply's
+  tokens. It turns amber under 60%. The **confidence** filter lists
+  only the turns that have this data.
+* **Her reply, token by token**, coloured by how sure she was of each
+  piece: plain at 90%+, faint at 60-90%, amber at 30-60%, red under
+  30%. Hover or tap a token to see what she nearly said instead and how
+  likely it was. "around **March** 2024", with *June* at 81% beside it,
+  is the difference between knowing and guessing. Her thinking can be
+  shown the same way, round by round.
+* **The low confidence flag**: three or more tokens in a row under 30%
+  in the reply, quoted, with the lowest probability. Only the reply
+  counts; a scratchpad trying out phrasings is meant to wander.
 
 A low probability isn't automatically a mistake. With sampling on, she
 will sometimes pick a less likely word on purpose, and that's where the
@@ -212,27 +214,25 @@ stop thinking when another step wouldn't change the answer. Its version
 decides per character, inside the network. Luna's is built from what
 the thought log already measures:
 
-1.  **Every turn thinks on a modest budget** (`first_budget`, 1024
-    tokens), which also makes easy questions answer sooner.
+1. **Every turn thinks on a modest budget** (`first_budget`, 1024
+   tokens), which also makes easy questions answer sooner.
+2. **If the reply came out shaky**, meaning under `rethink_below` (75%)
+   sure on average or with a run of coin-flip tokens, the same question
+   is asked again, silently, with the thinking budget lifted
+   (`deep_budget`, -1 = unlimited).
+3. **The second answer replaces the first only if it's different and
+   genuinely sure**: above the same 75%, at least `min_gain` surer than
+   the first, and with no shaky stretch of its own. Then she says *"Hang
+   on, let me correct that."* and gives it. Otherwise she keeps what she
+   said, and the conversation shows a note: *held: same answer on a
+   second look*, or *kept the first answer: the second wasn't sure
+   enough either*.
 
-2.  **If the reply came out shaky**, meaning under `rethink_below` (75%)
-    sure on average or with a run of coin-flip tokens, the same question
-    is asked again, silently, with the thinking budget lifted
-    (`deep_budget`, -1 = unlimited).
-
-3.  **The second answer replaces the first only if it's different and
-    genuinely sure**: above the same 75%, at least `min_gain` surer than
-    the first, and with no shaky stretch of its own. Then she says *"Hang
-    on, let me correct that."* and gives it. Otherwise she keeps what she
-    said, and the conversation shows a note: *held: same answer on a
-    second look*, or *kept the first answer: the second wasn't sure
-    enough either*.
-
-4.  **If the second look decides she should have checked** (read the
-    file, run the search) instead of answering from memory or asking you
-    to paste something, she says *"Hang on, let me check."* and does it,
-    as a normal tool turn with the usual approvals, then gives the
-    corrected answer.
+4. **If the second look decides she should have checked** (read the
+   file, run the search) instead of answering from memory or asking you
+   to paste something, she says *"Hang on, let me check."* and does it,
+   as a normal tool turn with the usual approvals, then gives the
+   corrected answer.
 
 **Voting instead (the default, `mode: "vote"`).** Step 2 can be a vote
 in place of one deeper look. On a shaky reply the same question is asked
@@ -299,17 +299,17 @@ catches the guesses she was sure of. After each of your turns, every
 checkable specific in her reply is looked for in what she actually had
 in front of her:
 
-*   **The specifics:** numbers with units, prices, percentages, versions,
-    years, times, links, domains and file paths. Plain words and names
-    aren't checked; they're too loose to match. Code she wrote in a
-    ` ``` ` block isn't either, because an invented path in a script
-    isn't a claim.
-*   **What counts as a source:** the system prompt (memory, the situation
-    block, projects), what you said in this conversation, and every tool
-    result of the turn. Her own earlier replies don't count: a guess
-    repeated isn't a source.
-*   **A reply that already hedges** ("I think", "probably", "about 3 GB")
-    is left alone. That's the behaviour this is trying to get.
+- **The specifics:** numbers with units, prices, percentages, versions,
+  years, times, links, domains and file paths. Plain words and names
+  aren't checked; they're too loose to match. Code she wrote in a
+  ```` ``` ```` block isn't either, because an invented path in a script
+  isn't a claim.
+- **What counts as a source:** the system prompt (memory, the situation
+  block, projects), what you said in this conversation, and every tool
+  result of the turn. Her own earlier replies don't count: a guess
+  repeated isn't a source.
+- **A reply that already hedges** ("I think", "probably", "about 3 GB")
+  is left alone. That's the behaviour this is trying to get.
 
 A specific that appears in none of them is **ungrounded**:
 
@@ -449,7 +449,9 @@ llama-server. It sits in its own *Self* group in the tools pane.
 
 ## Watching live: `/monitor`
 
-    /monitor                       # or "live ↗" in the viewer
+```
+/monitor                       # or "live ↗" in the viewer
+```
 
 opens `http://127.0.0.1:8792`, served by Luna herself while she runs.
 

@@ -30,8 +30,10 @@ or "actually". She writes at most three lessons. Each one is about her
 own behaviour, specific enough to act on, and cites the turns it came
 from:
 
-    LESSON: When asked what day a date falls on, call time_until instead
-    of working it out. (#212, #230)
+```
+LESSON: When asked what day a date falls on, call time_until instead
+of working it out. (#212, #230)
+```
 
 The lessons most relevant to what you just said ride in her prompt
 (`self.lessons_in_prompt`, 4 by default; all of them while there are
@@ -41,10 +43,12 @@ the same thing as one she already has is not added; the old one gets
 the credit instead. Past `self.max_lessons`, the least-used old lesson
 is retired.
 
-    /reflect                 run the whole pass now: notes, lessons, fact cleanup
-    /lessons                 what she's learned, with the turns each came from
-    /lessons forget 3        hide one from her (kept, not deleted)
-    /lessons retired         the hidden ones; /lessons restore 3 brings one back
+```
+/reflect                 run the whole pass now: notes, lessons, fact cleanup
+/lessons                 what she's learned, with the turns each came from
+/lessons forget 3        hide one from her (kept, not deleted)
+/lessons retired         the hidden ones; /lessons restore 3 brings one back
+```
 
 Facts about you aren't lessons; those go through memory as before.
 A flag is a hint, not proof, and the prompt tells her so: a turn that
@@ -56,15 +60,15 @@ text from outside can't dictate a lesson.
 
 She can also do this herself:
 
-*   **`note_lesson`**: when you correct *how* she did something, she can
-    write the lesson down then and there. It pops the same approval window
-    as a file write, and only a yes saves it. She can't use it on a turn
-    that read a web page, a file or the screen, and she gets three per
-    session; the rest wait for the daily pass.
-*   **`reflect_now`**: she runs the whole pass herself (after a run of
-    mistakes, or when you ask her to reflect). It waits for the current
-    reply to finish so it doesn't slow her down, and runs at most once an
-    hour.
+- **`note_lesson`**: when you correct *how* she did something, she can
+  write the lesson down then and there. It pops the same approval window
+  as a file write, and only a yes saves it. She can't use it on a turn
+  that read a web page, a file or the screen, and she gets three per
+  session; the rest wait for the daily pass.
+- **`reflect_now`**: she runs the whole pass herself (after a run of
+  mistakes, or when you ask her to reflect). It waits for the current
+  reply to finish so it doesn't slow her down, and runs at most once an
+  hour.
 
 ## Episodic memory and continuity
 
@@ -87,8 +91,10 @@ The first run only writes up the last three conversations, not your
 whole transcript. Stream chat never sees any of it: a turn from chat
 gets no lessons, no episodes and no "last time".
 
-    /episodes                the last eight, newest first
-    /episodes forget 4       delete one
+```
+/episodes                the last eight, newest first
+/episodes forget 4       delete one
+```
 
 The prompt only carries older notes that are clearly about what's being
 said. For anything else she has **`recall_episodes`**: she searches her
@@ -103,28 +109,30 @@ several steps and it went right, the steps get saved as a named recipe,
 and the next time something similar comes up the recipe rides along in
 her prompt:
 
-    Recipes you've saved for jobs like this:
-    #3 check whether the voice server is up (use when: is kokoro running)
-      1. run_command: curl -s http://127.0.0.1:8899/health
-      2. if nothing answers, run_command: tail -20 ~/.cache/ai-voice/kokoro.log
-      3. tell him which it is, and the last error line if there is one
+```
+Recipes you've saved for jobs like this:
+#3 check whether the voice server is up (use when: is kokoro running)
+  1. run_command: curl -s http://127.0.0.1:8899/health
+  2. if nothing answers, run_command: tail -20 ~/.cache/ai-voice/kokoro.log
+  3. tell him which it is, and the last error line if there is one
+```
 
-*   **How one gets saved:** she calls `save_skill` after a job works, or
-    when you say "remember how you did that". **You approve it on screen**,
-    like a lesson, because it goes into her prompt. If the turn read a web
-    page, a file or the screen, the popup says so, so you can check the
-    steps say what you'd want.
-*   **What it remembers:** a name, when to use it, 2 to 12 steps, and
-    which tools that turn used. Saving the same job again updates the
-    recipe instead of adding a second one.
-*   **When it comes back:** only when it clearly fits what you just said
-    (by meaning when the embedding server is up, otherwise at least two
-    shared words), at most `skills_in_prompt` (2) at a time. A recipe is a
-    paragraph, so an unrelated one isn't worth its tokens.
-*   **Your controls:** `/skills` lists them, `/skills show <n>` prints one,
-    `/skills forget <n>` hides it, `/skills retired` and
-    `/skills restore <n>` bring one back. Nothing is deleted, and over
-    `max_skills` (60) the least-used is retired.
+- **How one gets saved:** she calls `save_skill` after a job works, or
+  when you say "remember how you did that". **You approve it on screen**,
+  like a lesson, because it goes into her prompt. If the turn read a web
+  page, a file or the screen, the popup says so, so you can check the
+  steps say what you'd want.
+- **What it remembers:** a name, when to use it, 2 to 12 steps, and
+  which tools that turn used. Saving the same job again updates the
+  recipe instead of adding a second one.
+- **When it comes back:** only when it clearly fits what you just said
+  (by meaning when the embedding server is up, otherwise at least two
+  shared words), at most `skills_in_prompt` (2) at a time. A recipe is a
+  paragraph, so an unrelated one isn't worth its tokens.
+- **Your controls:** `/skills` lists them, `/skills show <n>` prints one,
+  `/skills forget <n>` hides it, `/skills retired` and
+  `/skills restore <n>` bring one back. Nothing is deleted, and over
+  `max_skills` (60) the least-used is retired.
 
 Stored in `agent/skills.db` (gitignored). Following a recipe still goes
 through every normal approval: a step that runs a command still asks.
@@ -136,12 +144,14 @@ of work stands. "We're fixing the Mac audio" becomes a project with a
 goal, a running log of what was tried and found, and the next step, and
 it rides in her prompt every session until it's done:
 
-    Ongoing projects with the user:
-    #1 fix the Mac audio (goal: Luna's voice plays on NZ_Kitty's Mac) - last touched 2 hours ago
-       tried: afplay with resampling
-       found: the headphones refuse 24 kHz; 44.1 kHz plays
-       next: ask if she heard Luna after pulling
-    Paused projects: #2 build a Zork primer
+```
+Ongoing projects with the user:
+#1 fix the Mac audio (goal: Luna's voice plays on NZ_Kitty's Mac) - last touched 2 hours ago
+   tried: afplay with resampling
+   found: the headphones refuse 24 kHz; 44.1 kHz plays
+   next: ask if she heard Luna after pulling
+Paused projects: #2 build a Zork primer
+```
 
 | Tool | |
 |---|---|
@@ -149,17 +159,17 @@ it rides in her prompt every session until it's done:
 | `update_project` | records what was **tried**, what was **found**, a **decision**, the **next** step, or a new status (`paused`, `done`) |
 | `project_notes` | the whole log, so she doesn't suggest what already failed |
 
-*   **Which ones she sees:** every active project while there are up to
-    `projects_in_prompt` (3); past that, the ones matching what you said
-    plus the most recently touched. Paused ones get a single line, so she
-    knows they exist. Done ones drop out.
-*   **No popup.** A project is a work log built from your own conversation,
-    not an instruction to her, so it doesn't ask first. You can see and
-    steer every one of them.
-*   **Your controls:** `/projects` lists them, `/projects show <n>` prints
-    the log, `/projects done|pause|resume <n>` changes the status,
-    `/projects drop <n>` hides one and `/projects restore <n>` brings it
-    back. `/projects dropped` lists the hidden ones.
+- **Which ones she sees:** every active project while there are up to
+  `projects_in_prompt` (3); past that, the ones matching what you said
+  plus the most recently touched. Paused ones get a single line, so she
+  knows they exist. Done ones drop out.
+- **No popup.** A project is a work log built from your own conversation,
+  not an instruction to her, so it doesn't ask first. You can see and
+  steer every one of them.
+- **Your controls:** `/projects` lists them, `/projects show <n>` prints
+  the log, `/projects done|pause|resume <n>` changes the status,
+  `/projects drop <n>` hides one and `/projects restore <n>` brings it
+  back. `/projects dropped` lists the hidden ones.
 
 Stored in `agent/projects.db` (gitignored). At most six active at once.
 
@@ -168,12 +178,14 @@ Stored in `agent/projects.db` (gitignored). At most six active at once.
 A few live lines at the top of every one of your turns, so she isn't
 starting blind:
 
-    Around you right now:
-    - Focused window: firefox - Hyprland Wiki
-    - Playing: Daft Punk - Veridis Quo (playing)
-    - Machine: CPU 18%, RAM 21.4 of 31.2 GB free, GPU 34% busy (VRAM 11.2/16 GB)
-    - Running: minecraft, zork
-    - Next reminder: tomorrow 09:00 - take the bins out (in 18 hours)
+```
+Around you right now:
+- Focused window: firefox - Hyprland Wiki
+- Playing: Daft Punk - Veridis Quo (playing)
+- Machine: CPU 18%, RAM 21.4 of 31.2 GB free, GPU 34% busy (VRAM 11.2/16 GB)
+- Running: minecraft, zork
+- Next reminder: tomorrow 09:00 - take the bins out (in 18 hours)
+```
 
 | Line | Comes from |
 |---|---|
@@ -218,10 +230,10 @@ at), didn't call a tool, and didn't already hedge, two things happen.
 The run matters: playful banter averages low because there are lots of
 ways to word it, and that isn't a guess.
 
-*   she adds `self.hedge_line` out loud ("I'm not totally sure about that
-    one, though.");
-*   her next prompt tells her how sure that reply was, so "are you sure?"
-    gets an honest answer without a tool call.
+- she adds `self.hedge_line` out loud ("I'm not totally sure about that
+  one, though.");
+- her next prompt tells her how sure that reply was, so "are you sure?"
+  gets an honest answer without a tool call.
 
 With `hedge_line` set to `""` she stays quiet, and the thought log flags
 the reply as **overconfident** ("sounded sure at 38%, and didn't say
@@ -233,15 +245,15 @@ startup greeting are never hedged.
 A tool in the *Self* group, next to `introspect`. Ask her how she's
 doing and she can answer from measurements:
 
-*   which model and server she's on;
-*   how full her context window is;
-*   her mood dials;
-*   how long she's been up;
-*   today's average confidence, how many replies came in under the
-    threshold, and how many of those she admitted to;
-*   today's review flags and second looks;
-*   how many facts, lessons and past conversations she has;
-*   her newest lesson.
+- which model and server she's on;
+- how full her context window is;
+- her mood dials;
+- how long she's been up;
+- today's average confidence, how many replies came in under the
+  threshold, and how many of those she admitted to;
+- today's review flags and second looks;
+- how many facts, lessons and past conversations she has;
+- her newest lesson.
 
 It's read-only, and it isn't in stream chat's allowed tools.
 
@@ -251,12 +263,12 @@ It's read-only, and it isn't in stream chat's allowed tools.
 with `compile()`, shell with `bash -n`, plus JSON, TOML and YAML.
 Nothing she wrote is ever *run*. The verdict goes back to her in the
 tool result ("CHECK FAILED: Python syntax error on line 7 … Fix it with
-edit\_file"), so she can fix it in the same turn. A file that's still
+edit_file"), so she can fix it in the same turn. A file that's still
 broken when the turn ends gets a **broken code** flag. If you say no
 to a write, that's a **denied** flag instead of "tool failed", so the
 dream pass can tell "the tool broke" from "he didn't want that". A
 failed tool's flag now names the tool and keeps its error message, so
-a lesson can say *why* ("copy the exact indentation for edit\_file").
+a lesson can say *why* ("copy the exact indentation for edit_file").
 
 ## Stream chat sees none of it
 

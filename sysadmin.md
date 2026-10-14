@@ -16,12 +16,12 @@ a separate product. It's the tools she already has, put together:
 
 Things you can say at the desk:
 
-*   "How's the machine doing?"
-*   "What's using port 8080?"
-*   "Is the kokoro service running? Restart it if it isn't."
-*   "Show me the last 30 lines of the llama log and tell me what went wrong."
-*   "How much space is left on my home drive, and what's taking it?"
-*   "Write me a script that backs up ~/notes to the server."
+- "How's the machine doing?"
+- "What's using port 8080?"
+- "Is the kokoro service running? Restart it if it isn't."
+- "Show me the last 30 lines of the llama log and tell me what went wrong."
+- "How much space is left on my home drive, and what's taking it?"
+- "Write me a script that backs up ~/notes to the server."
 
 Each command shows up in the popup exactly as it will run, with the
 folder and her reason. Read it before you press `Y`: the command can
@@ -32,8 +32,10 @@ for the details.
 
 Three things, once:
 
-    mkdir -p ~/luna-jobs
-    /cron on
+```
+mkdir -p ~/luna-jobs
+/cron on
+```
 
 and in `config.json`:
 
@@ -41,12 +43,12 @@ and in `config.json`:
 "files": { "job_write_dirs": ["~/luna-jobs"] }
 ```
 
-*   `/cron on` starts the scheduler and saves it.
-*   `job_write_dirs` is the one folder a job may write to without asking.
-    It's how a job at 3am leaves you a report instead of a popup nobody
-    answers. Pick a folder that holds nothing else.
-*   The folder has to exist, and it can't be `~` itself or anything
-    overlapping Luna's own folder.
+- `/cron on` starts the scheduler and saves it.
+- `job_write_dirs` is the one folder a job may write to without asking.
+  It's how a job at 3am leaves you a report instead of a popup nobody
+  answers. Pick a folder that holds nothing else.
+- The folder has to exist, and it can't be `~` itself or anything
+  overlapping Luna's own folder.
 
 Then ask for a job in plain words, approve the popup, and it's saved
 to `agent/cron.json`.
@@ -137,15 +139,15 @@ on `auto`. `!stop` in Discord ends a turn that's going wrong.
 
 ## What she won't do
 
-*   **Use sudo or answer prompts.** Commands run with nothing on their
-    input, so a password or y/n prompt fails instead of hanging. Do the
-    root parts yourself, or give the command a sudoers rule you chose.
-*   **Run a command without you.** No allow-all and no "safe list". On
-    Discord, only `auto` skips the question, and only because you set it.
-*   **Touch the deny list.** `~/.ssh`, `~/.gnupg`, keys, shell startup
-    files and her own credentials are refused, reading included.
-*   **Let a job make jobs.** `schedule_job` is never in a job's tools.
-*   **Catch up.** Runs missed while Luna was closed are skipped.
+- **Use sudo or answer prompts.** Commands run with nothing on their
+  input, so a password or y/n prompt fails instead of hanging. Do the
+  root parts yourself, or give the command a sudoers rule you chose.
+- **Run a command without you.** No allow-all and no "safe list". On
+  Discord, only `auto` skips the question, and only because you set it.
+- **Touch the deny list.** `~/.ssh`, `~/.gnupg`, keys, shell startup
+  files and her own credentials are refused, reading included.
+- **Let a job make jobs.** `schedule_job` is never in a job's tools.
+- **Catch up.** Runs missed while Luna was closed are skipped.
 
 Job reports show in the conversation, the logbook and `/cron`, and are
 spoken unless `speak` is off. They aren't posted to Discord on their

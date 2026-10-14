@@ -52,18 +52,20 @@ fatal: hand-editing them is the whole point of their being JSON.
 
 `/set` lists everything you can change, with its current value:
 
-    > /set
-      [stt]
-        stt.barge_in_margin              2.5
-        stt.vad_threshold                0.4
-        stt.model                        small   (needs a restart)
-      [tts]
-        tts.speed                        1.0
+```
+> /set
+  [stt]
+    stt.barge_in_margin              2.5
+    stt.vad_threshold                0.4
+    stt.model                        small   (needs a restart)
+  [tts]
+    tts.speed                        1.0
+```
 
-<!---->
-
-    > /set stt.barge_in_margin 3.5
-    stt.barge_in_margin = 3.5 - saved
+```
+> /set stt.barge_in_margin 3.5
+stt.barge_in_margin = 3.5 - saved
+```
 
 Changes are written to `config.json` immediately, so they survive a
 restart. Most take effect at once; the few that don't (a Whisper model
@@ -79,7 +81,7 @@ makes it useless.
 `/mode` saves too: a mode you picked and then lost on restart is just
 an annoyance.
 
-***
+---
 
 # Logging
 
@@ -89,8 +91,10 @@ without bound. `/log` tails it without leaving the app.
 It records decisions, not just errors. "TTS failed" is a line anyone
 would write; the one that earns its keep looks like this:
 
-    [barge-in] fired | level=0.0412 baseline=0.0040 needed>0.0100
-               speech=0.96 threshold=0.65 held=0.35s
+```
+[barge-in] fired | level=0.0412 baseline=0.0040 needed>0.0100
+           speech=0.96 threshold=0.65 held=0.35s
+```
 
 A baseline sitting exactly on the floor means calibration ran during
 silence, which is a bug that otherwise costs a screenshot and an hour

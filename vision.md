@@ -2,10 +2,12 @@
 
 Optional. Lets her look at your screen.
 
-    > "What does this error say?"
-    > "Read my editor for me."
-    > "Look at the wiki page."
-    > "What's on my screen?"
+```
+> "What does this error say?"
+> "Read my editor for me."
+> "Look at the wiki page."
+> "What's on my screen?"
+```
 
 Needs `grim`, and a model that can see: a vision model in LM Studio,
 or on llama-server the model's `mmproj` file (see *Or llama.cpp
@@ -58,16 +60,20 @@ You can also just name it. The model passes your words through and the
 matching happens in Python, including the generic words people actually
 use:
 
-    "look at my browser"       -> firefox
-    "what's in my editor"      -> Code
-    "read the music player"    -> kitty running ncmpcpp
+```
+"look at my browser"       -> firefox
+"what's in my editor"      -> Code
+"read the music player"    -> kitty running ncmpcpp
+```
 
 `/look` tests all of it without involving the model:
 
-    /look              list the windows she can choose from
-    /look full         the whole screen
-    /look select       drag a box, like a screenshot bind
-    /look firefox      one window by name
+```
+/look              list the windows she can choose from
+/look full         the whole screen
+/look select       drag a box, like a screenshot bind
+/look firefox      one window by name
+```
 
 That separates "is grim working" from "can this model see", which are
 the two ways this fails and they look identical from the outside.
@@ -77,9 +83,11 @@ the two ways this fails and they look identical from the outside.
 She can also look through your webcam, one picture at a time, when
 you ask.
 
-    > "What am I holding?"
-    > "Read this label for me."
-    > "Luna, look at this." (on stream, holding something up)
+```
+> "What am I holding?"
+> "Read this label for me."
+> "Luna, look at this." (on stream, holding something up)
+```
 
 **It's off until you switch it on.** Open the tools pane (Tab twice),
 find the **Camera** group and press Space on `look_at_camera`, or type
@@ -88,14 +96,14 @@ camera existed, it stays off.
 
 Once it's on:
 
-*   **One picture per request.** No live feed, nothing in the background.
-*   **Nothing is saved.** The picture lives for one turn, like a
-    screenshot, and goes only to your local model.
-*   **Only for you at the desk.** It's never offered to stream chat,
-    Discord turns or scheduled jobs, so nobody can ask her to look but
-    you.
-*   **You see it happen.** Each picture shows `Camera: took one picture`
-    in the conversation, and your camera's own light comes on.
+- **One picture per request.** No live feed, nothing in the background.
+- **Nothing is saved.** The picture lives for one turn, like a
+  screenshot, and goes only to your local model.
+- **Only for you at the desk.** It's never offered to stream chat,
+  Discord turns or scheduled jobs, so nobody can ask her to look but
+  you.
+- **You see it happen.** Each picture shows `Camera: took one picture`
+  in the conversation, and your camera's own light comes on.
 
 It needs OpenCV, which works on Linux, macOS and Windows:
 
@@ -105,9 +113,11 @@ pip install opencv-python-headless      # or: python3 installer/install.py --ext
 
 and, like the screen, a model that can see.
 
-    /camera            on or off, which camera, whether it's ready
-    /camera list       every camera that opens, with its size
-    /camera test       take a picture without sending it anywhere
+```
+/camera            on or off, which camera, whether it's ready
+/camera list       every camera that opens, with its size
+/camera test       take a picture without sending it anywhere
+```
 
 ```json
 "camera": { "device": 0, "width": 1280, "warmup": 5 }
@@ -121,14 +131,14 @@ and, like the screen, a model that can see.
 
 **First time on each system:**
 
-*   **macOS** asks whether the terminal Luna runs in (Terminal, iTerm,
-    kitty) may use the camera. If you said no, pictures fail or come
-    back black: allow it in System Settings > Privacy & Security >
-    Camera, then restart Luna.
-*   **Windows** needs Settings > Privacy > Camera > *Let desktop apps
-    access your camera*.
-*   **Linux** usually just works. If it can't open the camera, check
-    that you're in the `video` group.
+- **macOS** asks whether the terminal Luna runs in (Terminal, iTerm,
+  kitty) may use the camera. If you said no, pictures fail or come
+  back black: allow it in System Settings > Privacy & Security >
+  Camera, then restart Luna.
+- **Windows** needs Settings > Privacy > Camera > *Let desktop apps
+  access your camera*.
+- **Linux** usually just works. If it can't open the camera, check
+  that you're in the `video` group.
 
 On every system, a camera that OBS or Discord is already using may
 refuse to open. She'll say so rather than guess.
