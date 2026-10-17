@@ -91,6 +91,9 @@ rest of the time. `speak: true` reads each step aloud.
 /zork           score and what she's been up to
 ```
 
+**Watch her play:** [Luna plays Zork for 72 minutes](https://www.youtube.com/watch?v=Cd8UUsFD_js)
+(part 1, until the PC froze).
+
 She plays [Zork I](https://en.wikipedia.org/wiki/Zork_I), the 1980
 Infocom text adventure. Microsoft released Zork I, II and III under the
 MIT licence in 2025, so the game ships with Luna in `games/zork/`
@@ -129,12 +132,20 @@ tools only exist while it's on.
 `/zork play` hands her the controls, one move at a time. Whenever
 nobody has spoken for `step_seconds` (8) she takes a turn: she reads the
 game screen (her last command and what the game answered), makes **one**
-move, and says in a line what she did and why. The next turn she sees
-what that move did before choosing another, the way a person plays.
+move, and talks about what she did and why. The next turn she sees what
+that move did before choosing another, the way a person plays. A command
+the game didn't understand ("I don't know the word...") doesn't use up
+her move: nothing happened, so she can say it another way.
 Like Minecraft, a turn is a job: fresh context, nothing in your history,
-only her Zork tools, the screen, and her last twenty one-liners as her
-memory of the game. Talking to her pauses play until you stop. After
-`max_steps` (200) moves she pauses and says so.
+only her Zork tools, the screen, her notes, and her last twenty moves
+with the game's answer to each as her memory of the game. Talking to her
+pauses play until you stop. After `max_steps` (200) moves she pauses and
+says so.
+
+Each turn's thinking is capped (`adaptive.job_budget`, 1024 tokens, for
+every job and game), and a turn that runs past `turn_seconds` (150) is
+cut short and the next one starts, so a turn where she thinks in
+circles doesn't stall the game.
 
 The game **autosaves** every five commands and when the plugin stops,
 and picks the autosave back up next time, so a playthrough survives
@@ -353,6 +364,31 @@ what happened in the last few. Each game she plays also has a
   an answer without her checking.
 - `/zork new` marks the old playthrough done and starts a fresh
   project. The old one is retired, not deleted: `/projects restore <n>`.
+- In Zork and REALITI, which have rooms, she also gets back her older
+  notes about the room she's in. A note from forty moves ago about the
+  Troll Room shows up again when she walks back into the Troll Room,
+  even though it has dropped off her latest notes.
+
+**Her guide.** Notes you give her about a game go in
+`luna-knowledge/<game>/`: `luna-knowledge/zork/` for Zork,
+`luna-knowledge/realiti/` for REALITI. Each turn she sees what they say
+about the room she's in, found by the room's name: a heading with that
+name and what's under it, or list items that start with it ("- Troll
+Room: south to the Cellar..."). It needs no search server, and it's
+only that game's folder, never the rest of your knowledge base. A file
+with `Spoilers: yes` near its top is never shown this way, so a
+solutions file can sit next to the map without giving the game away.
+`"guide": false` in the plugin's block turns it off.
+
+Vibe City has no rooms, so its guide works by topic instead: each turn
+she's shown the two passages from `luna-knowledge/vibe-city/` (the Vibe
+City manual) that best fit what she's working on, her goal, her plan
+and what she did last turn. "Add power to the new zone" brings up the
+power lines section; "the houses aren't growing" brings up water and
+growth. It searches by meaning when the embedding server is running,
+by words otherwise, and only ever in that one folder. `"guide"` in the
+`vibecity` block names the folder (`"vibe-city"` by default), and `""`
+turns it off.
 
 She also remembers having played, outside the game: each session
 (from when she starts until she stops, or 20 minutes without a turn)
