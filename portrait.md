@@ -41,11 +41,95 @@ movements, her head follows further and wanders on its own, tilts
 towards the side she's looking, and her brow lifts a little. It's the
 same for the Live2D and the 3D portrait (`portrait/viewer/look.js`).
 
+**Framing**: how much of her shows, *bust* (head and shoulders, the
+default) or *full* (all of her). Switch it on the **framing** row of the
+tools pane's Portrait section; an open portrait reframes straight away,
+and it's saved as `portrait.frame` in config.json. It's set in metres on the model, not in pixels, so a 1080p,
+1440p or 4K screen of the same shape shows the same amount of her, only
+sharper. A tall, narrow window (a monitor in portrait) shows more of her
+than a wide one.
+
 Page options: `?bg=transparent` (OBS), `?frame=face` (closer crop),
-`?frame=full` (all of her, 3D models),
+`?frame=full` (all of her); a page with `?frame` on its URL keeps that
+framing and ignores the setting and the toggle, so an OBS source can
+keep its own,
 `?debug=1` (test buttons for every reaction, including *you: left /
 right / ahead* to try the looking), `?demo=1` (acts out a conversation
 on its own).
+
+## Touching her
+
+Click a part of her and she reacts (3D models). The cursor turns into a
+pointing hand over anywhere that does something.
+
+| Zone | Where |
+|------|-------|
+| head | the top and sides of her head, her hair, her ears: a head pat |
+| nose | the middle of her face, between her eyes and her mouth |
+| mouth | her mouth and chin |
+| chest | from her collarbone down to her ribs |
+| tummy | below her ribs to her hips |
+| groin | between her hips and the top of her legs |
+| legs | the rest of her legs (full-body framing); the leg gestures below |
+
+Her neck, arms, back, butt and tail are zones too, with nothing set for
+them yet: add them to touch.json when you want them.
+
+How it finds the spot: a ray goes from the camera through the cursor and
+stops at the first piece of her it meets. Each spot on her skin is
+weighted to the bones it moves with, and the bone it follows most says
+which part of her that is: a hair strand counts as her head, her tail as
+her tail. Front and back are measured in her own frame, so they hold with
+her turned. A rigid accessory without skin weights uses the nearest bone. So the zones go wherever she goes (leaning, jumping,
+in the middle of a gesture), at any framing and any screen size, and a
+part that's out of frame can't be touched (no legs in the bust view).
+
+What she does is `portrait/touch.json`: for each zone, a reaction per
+mood band, from how warm she's feeling:
+
+- `cool` (warmth below -0.2), `neutral`, `warm` (above 0.35), `loving`
+  (above 0.66), the same edges as `agent/moods.json`.
+- A zone can also name one of her moods (`"flirty": {...}`, `"mad"`),
+  and that wins over its band.
+- A reaction has `gestures` (one picked at random, any gesture from
+  `portrait/gestures/`), `face` (a quick expression for a few seconds:
+  `happy`, `relaxed`, `sad`, `angry`, `surprised`, `blush`, `lids`, 0 to
+  1), `seconds` (how long that face holds, default 3.5), `emote`
+  (`hearts`, `sweat`, `anger`, `question`; at most one every 30
+  seconds, so they stay special) and `ears` (true twitches them).
+- Leave a zone or a band out and that touch does nothing.
+
+Gesture files can join in on their own, with no edit to touch.json. Two
+lines in the gesture say which touches it answers:
+
+```js
+touch: ['legs'],             // the zones
+moods: ['warm', 'loving'],   // the bands (or mood names); leave it out for any mood
+```
+
+Those gestures are added to whatever the zone already lists, and one is
+picked at random. A gesture with a left-handed copy (`left: true`) plays
+on the side you touched. The leg gestures work this way:
+
+| Gesture | What she does | Moods |
+|---------|---------------|-------|
+| `knee_lift` | ticklish: the knee you touched jerks up, she leans over it laughing | neutral, warm |
+| `weight_shift` | pleased and posey: hips sway over, one knee bends in, head tilted | warm, loving |
+| `step_back` | "hey": a step back, leaning away, chin up | cool |
+
+They have an `about` line too, so in tags mode she can use them in
+conversation like any other gesture, but only while she's framed full
+body (`full: true` in the file): in the bust view her legs are out of
+shot, so they aren't offered and cost no prompt tokens.
+
+`cooldown` is the seconds between reactions. Keep poking (`too_much`:
+5 touches in 8 seconds) and she does `too_much_reaction` instead. The
+file is read when the portrait opens, so reload it after an edit;
+`"enabled": false` turns touching off.
+
+On the debug page (`?debug=1`) the zone under the cursor and her mood
+band show beside it, with *(nothing set)* where the file has nothing.
+Live2D models don't have touching yet.
 
 ## Trying models without Luna
 
