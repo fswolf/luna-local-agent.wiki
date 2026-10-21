@@ -10,6 +10,7 @@ Everything the README only touches on, one subject per page.
 - [Web](web): search, research, reading pages
 - [Email](email): checking, reading and searching your inbox, sending with your OK
 - [Vision](vision): looking at your screen, the webcam
+- [People in the house](people): who's talking, by voice or face, and their own memories
 - [Reminders and alarms](reminders)
 - [Knowledge](knowledge): your notes, manuals and PDFs as something she can look things up in
 - [Memory](memory): facts, recall by meaning, the memory manager, conversation history

@@ -8,6 +8,7 @@
 - [Web](web)
 - [Email](email)
 - [Vision](vision)
+- [People in the house](people)
 - [Reminders and alarms](reminders)
 - [Knowledge](knowledge)
 - [Memory](memory)
