@@ -1,6 +1,7 @@
 **[Luna](Home)**
 
 - [Install](install)
+- [Models](models)
 - [Configuration](configuration)
 - [Controls and voice](controls)
 - [Tool calling](tools)
