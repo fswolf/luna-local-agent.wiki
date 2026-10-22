@@ -9,6 +9,7 @@
 - [Email](email)
 - [Vision](vision)
 - [People in the house](people)
+- [Relay stations](stations)
 - [Reminders and alarms](reminders)
 - [Knowledge](knowledge)
 - [Memory](memory)
