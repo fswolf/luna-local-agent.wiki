@@ -12,6 +12,7 @@ Everything the README only touches on, one subject per page.
 - [Email](email): checking, reading and searching your inbox, sending with your OK
 - [Vision](vision): looking at your screen, the webcam, noticing you're there
 - [People in the house](people): who's talking, by voice or face, and their own memories
+- [Who she's talking to](who): how every turn is matched to a person, and what changes for a guest
 - [Relay stations](stations): talk to her from another room on an old phone or tablet
 - [Reminders and alarms](reminders)
 - [Knowledge](knowledge): your notes, manuals and PDFs as something she can look things up in
