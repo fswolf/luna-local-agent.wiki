@@ -7,6 +7,7 @@
 - [Tool calling](tools)
 - [Files and commands](files)
 - [Web](web)
+- [Asking a bigger model](ask)
 - [Email](email)
 - [Vision](vision)
 - [People in the house](people)
