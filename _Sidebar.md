@@ -13,6 +13,7 @@
 - [People in the house](people)
 - [Relay stations](stations)
 - [Reminders and alarms](reminders)
+- [Offers](offers)
 - [Knowledge](knowledge)
 - [Memory](memory)
 - [Her reasoning](reasoning)
