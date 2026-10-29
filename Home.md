@@ -4,6 +4,7 @@ Everything the README only touches on, one subject per page.
 
 - [Install](install): the installer, the model picked for your GPU, LM Studio or llama.cpp, the voice server, first run
 - [Models](models): which models work, what's been tested, graphics memory, quants, context, using your own
+- [What she runs on](parts): the six pieces (chat model, vision, embedding, reranker, hearing, voice), what each costs, and how to leave one out or move it
 - [Configuration](configuration): the settings page and presets, config.json, changing settings live, logging
 - [Controls and voice](controls): keys, voice modes, speech detection, barge-in, wake word
 - [Tool calling](tools): every tool, her own manual, turning them off, MCP servers

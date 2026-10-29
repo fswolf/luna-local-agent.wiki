@@ -2,6 +2,7 @@
 
 - [Install](install)
 - [Models](models)
+- [What she runs on](parts)
 - [Configuration](configuration)
 - [Controls and voice](controls)
 - [Tool calling](tools)
