@@ -32,6 +32,7 @@ Everything the README only touches on, one subject per page.
 - [The companion](companion): the whole companion side in one place - persona, every mood and the exact numbers, the lewd and grudge rows, touches, gestures, sounds, settings, recipes
 - [Moods](moods): the moods file, intensity, quick feelings she shows for a moment
 - [Portrait](portrait): Live2D and VRM, looking and thinking
+- [Cards](cards): her look as a picture, to switch looks or share one
 - [Hologram fans](fans): Luna live on an HDMI or Holoscope WiFi fan
 - [Textures](textures): new clothes, irises and skin for her 3D model from UV templates, through ComfyUI
 - [Gestures](gestures): how her body moves, and writing your own

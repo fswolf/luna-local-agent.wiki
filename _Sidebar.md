@@ -23,6 +23,7 @@
 - [The companion](companion)
 - [Moods](moods)
 - [Portrait](portrait)
+- [Cards](cards)
 - [Hologram fans](fans)
 - [Gestures](gestures)
 - [Textures](textures)
