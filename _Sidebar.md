@@ -19,7 +19,7 @@
 - [Memory](memory)
 - [Her reasoning](reasoning)
 - [Learning from herself](learning)
-- [Patches](patches)
+- [Patches (experimental)](patches)
 - [The companion](companion)
 - [Moods](moods)
 - [Portrait](portrait)

@@ -28,6 +28,7 @@ Everything the README only touches on, one subject per page.
 - [Memory](memory): facts, recall by meaning, the memory manager, conversation history
 - [Her reasoning](reasoning): thought log, token confidence, adaptive thinking, introspection
 - [Learning from herself](learning): lessons, episodes, fact cleanup, calibration
+- [Patches](patches) (experimental): collecting examples, training a patch (LoRA) for her model, loading it, changing models
 - [The companion](companion): the whole companion side in one place - persona, every mood and the exact numbers, the lewd and grudge rows, touches, gestures, sounds, settings, recipes
 - [Moods](moods): the moods file, intensity, quick feelings she shows for a moment
 - [Portrait](portrait): Live2D and VRM, looking and thinking
