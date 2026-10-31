@@ -40,7 +40,7 @@ Everything the README only touches on, one subject per page.
 - [Sysadmin](sysadmin): looking after your machines, scheduled checks, other boxes over SSH, from your phone
 - [Plugins](plugins): how they work, writing your own, scheduled jobs and Discord
 - [Stream chat](chat): pomf.tv, Twitch, YouTube and IRC, and what viewers can and can't reach
-- [Games](games): chess, Minecraft, Zork, Vibe City, REALITI, playing on her own
+- [Games](games): chess, Minecraft, Zork, Vibe City, REALITI, Game Boy, playing on her own
 - [Home and devices](devices): Home Assistant, Lovense, toys of most brands through Buttplug.io
 - [Development](development): project structure, extras
 
