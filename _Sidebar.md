@@ -28,6 +28,7 @@
 - [Gestures](gestures)
 - [Textures](textures)
 - [Home automation](home)
+- [Offline library](library)
 - [Sysadmin](sysadmin)
 - [Plugins](plugins)
 - [Stream chat](chat)
