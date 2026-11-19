@@ -35,6 +35,7 @@ Everything the README only touches on, one subject per page.
 - [Portrait](portrait): Live2D and VRM, looking and thinking
 - [Cards](cards): her look as a picture, to switch looks or share one
 - [Hologram fans](fans): Luna live on an HDMI or Holoscope WiFi fan
+- [Music](music): she hears what kind of music is playing and dances to it
 - [Textures](textures): new clothes, irises and skin for her 3D model from UV templates, through ComfyUI
 - [Gestures](gestures): how her body moves, and writing your own
 - [Home automation](home): Home Assistant on your own network, setup, what always asks, local devices

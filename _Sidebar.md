@@ -25,6 +25,7 @@
 - [Portrait](portrait)
 - [Cards](cards)
 - [Hologram fans](fans)
+- [Music](music)
 - [Gestures](gestures)
 - [Textures](textures)
 - [Home automation](home)
