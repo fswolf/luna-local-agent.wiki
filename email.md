@@ -46,11 +46,22 @@ Restart Luna and the email tools appear in the tools pane under Email. On a fres
 | `check_email` | The newest messages, unread by default: sender, subject, date and a one-line preview |
 | `read_email` | One message's text, with attachments listed but never opened |
 | `search_email` | By sender, subject or words. On Gmail it uses Gmail's own search, so `from:amazon` works as typed |
+| `mark_email` | Marks messages read or unread, when you ask ("mark those as read") |
 | `send_email` | Send, or reply to a message by its number. Off until you switch it on |
 
 **Reading never changes your mailbox.** Every fetch is a peek and the
 folder is opened read-only, so a message she reads stays unread for
-you, and nothing is moved or deleted.
+you, and nothing is moved or deleted. The one change is `mark_email`,
+when you ask for it: "mark those as read" after a check.
+
+**One login, kept open.** Checking, reading and searching share one
+connection that stays open for five minutes after the last use, so a
+busy evening isn't a login per message. If the server still says "not
+now" (some throttle a mailbox that logs in a lot), Luna says it's the
+server, leaves it alone for a minute and a half, and doesn't send you
+off to change passwords. A wrong password gets its own message, naming
+the server, and isn't tried again for 15 minutes unless you change
+`email.json`, so a bad password can't get the mailbox locked out.
 
 ## Sending
 
