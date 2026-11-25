@@ -24,11 +24,13 @@ Everything the README only touches on, one subject per page.
 - [Relay stations](stations): talk to her from another room on a phone or tablet, with the [Android app](https://github.com/fswolf/luna-station-android) or in the browser
 - [Station API](station-api): for app developers, what a station app sends and gets back
 - [Reminders and alarms](reminders)
+- [Calendar](calendar): your Google Calendar, calcurse or any iCal feed, read-only: what's on, in her day, and reminder offers
 - [Offers](offers): things she notices on her own (a full disk, a date coming up) and offers to help with
 - [Knowledge](knowledge): your notes, manuals and PDFs as something she can look things up in
 - [Memory](memory): facts, recall by meaning, the memory manager, conversation history
 - [Her reasoning](reasoning): thought log, token confidence, adaptive thinking, introspection
 - [Learning from herself](learning): lessons, episodes, fact cleanup, calibration
+- [Skills (recipes)](skills): jobs she saves the steps of, and a walkthrough turning a script of yours into "check vm health"
 - [Patches](patches) (experimental): collecting examples, training a patch (LoRA) for her model, loading it, changing models
 - [The companion](companion): the whole companion side in one place - persona, every mood and the exact numbers, the lewd and grudge rows, touches, gestures, sounds, settings, recipes
 - [Moods](moods): the moods file, intensity, quick feelings she shows for a moment
@@ -93,6 +95,7 @@ Everything the README only touches on, one subject per page.
 - [Conclusions](memory#conclusions) she draws from reading back your conversations while idle, each marked said or inferred, with the exchanges behind it
 - Permanent SQLite fact store that retires what stops being true, with a browser editor
 - Reminders in plain language, with repeats, retry and DST-safe schedules
+- Your calendars (Google Calendar, calcurse, any iCal feed), read-only
 - Alarms that ring, nag and snooze until you're actually up
 - [Notices things on her own](offers), like a disk filling up or a birthday coming, and offers to help: only acts if you say yes
 - Writes and edits your files, with every change approved on screen first
