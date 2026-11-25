@@ -33,11 +33,19 @@ you type in either shows up in both, her reply streams into both, and the page
 starts with the conversation as it stands.
 
 - Enter sends, Shift+Enter starts a new line. A /command works here too.
-- The mic in the text box is HOME: click it and talk, through the mic she
-  already uses on this PC. It lights up while she's listening; in manual mode
-  click it again when you're done, and while she's answering it stops her.
-  Her answer is spoken through your speakers as usual.
+- The mic in the text box dictates: click it and talk, through the mic she
+  already uses on this PC, and what you said lands in the text box (after
+  anything already typed) for you to fix and send. It lights up while it's
+  listening; in manual mode click it again when you're done. Whisper writes it
+  all out once you stop, not word by word. While she's answering, a click
+  stops her, as HOME does. In hands-free mode (`open`) it still switches
+  hands-free on and off. HOME, the tray's Talk and the terminal send what you
+  say straight to her.
 - While she's answering, the send button turns into Stop.
+- Under each of her replies: copy, **say it again** (the speaker plays that
+  reply through your speakers in her voice; click it again, or Stop, to
+  end it, and a new turn cuts it off), and the thumbs. In her replies,
+  code shows in a box with its own copy button.
 - The paperclip sends one picture (jpg, png, webp, up to 10 MB) or one text,
   Markdown or PDF file with your message. Pasting a picture or dropping a file
   on the page works too. A picture needs a model that can see.
@@ -56,10 +64,14 @@ starts with the conversation as it stands.
   the chat, handy when a tool is waiting for you), and Online, top right,
   opens what she's running on: status, mood, voice, memory, speech and
   model. It turns red and says Offline when the page can't reach her.
-- Alt+Left goes back, as in any browser. Right click gives Copy, Paste and
-  Select all (all of the conversation, or all of the text box); Shift+right
-  click gives the browser's own menu. The first Paste may ask to allow the
-  clipboard, and Firefox shows a small Paste button to confirm it.
+- Alt+Left goes back, as in any browser. Right click gives Copy and Select
+  all (all of the conversation); in the text box Cut, Copy, Paste and
+  Select all, and on a misspelt word its likely spellings at the top: click
+  one and it replaces the word (Ctrl+Z undoes it). The suggestions need
+  `pyspellchecker` (in the installer's list; `pip install pyspellchecker`
+  into Luna's venv on an older install). Shift+right click gives the
+  browser's own menu. The first Paste may ask to allow the clipboard.
+- As the text box grows, the conversation moves up with it.
 
 Like her other pages it only answers on this computer (127.0.0.1).
 
@@ -128,7 +140,7 @@ Slash commands:
 | `/projects` | Ongoing work: `/projects show`, `done`, `pause`, `resume`, `drop <n>`, `wrong <note>`, `unplan <n>` |
 | `/situation` | The live lines she sees each turn (window, music, load, plugins, next reminder, what's in her hands, clothes that are off) |
 | `/outfit` | Her clothes on a human model: `dressed`, `underwear`, `off <piece>`, `on <piece>`; alone, what she's wearing |
-| `/rave` | The rave set: a pacifier and a glow stick in each hand (pink and blue). `on`, `off`, or alone to swap. The sticks swing with her hands, dances included |
+| `/rave` | The rave set: a pacifier and a glow stick in each hand (pink and blue). `on`, `off`, or alone to swap. Her fists stay closed round the sticks whatever she's doing, and music gets the glow stick dance |
 | `/blanket` | A blanket round her shoulders: `on`, `off`, or alone to swap. It's rigged, so it moves with her arms, and it fits the human and robot models |
 | `/portrait sounds` | The sounds some gestures make: `on`, `off`, or a volume like `50%` |
 | `/portrait clothes <mode>` | How the conversation changes her clothes: `gestures` (follow the gesture setting), `tags`, `keywords`, `off` |
@@ -145,7 +157,7 @@ Slash commands:
 | `/plugins` | What's installed, then `/<name> on`, `off`, or status |
 | `/allow` | Whether file changes are asking; `/allow off` ends a session allow-all |
 | `/minecraft ...` | `on`, `off`, `goal <what>`, `pause`, `resume`: see [Games](games#minecraft) |
-| `/zork ...` | `on`, `off`, `play`, `pause`: she plays Zork I, see [Games](games#zork) |
+| `/adventure ...` | `games`, `game <name>`, `on`, `off`, `play`, `pause`: her library of text adventures (Zork, Starcross...) in `games/`, see [Games](games#text-adventures) |
 | `/vibecity ...` | `on`, `off`, `play`, `pause`, `goal <what>`: she plays mayor in your open Vibe City window, see [Games](games#vibe-city) |
 | `/ask ...` | `on`, `off`, `use claude`, `auto on`/`off`, or a question: asking a bigger model, see [Asking a bigger model](ask) |
 | `/home ...` | `on`, `off`, `refresh`: your smart home through Home Assistant, see [Home automation](home) |
