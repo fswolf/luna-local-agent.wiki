@@ -21,6 +21,7 @@
 - [Her reasoning](reasoning)
 - [Learning from herself](learning)
 - [Skills (recipes)](skills)
+- [Scheduled jobs](jobs)
 - [Patches (experimental)](patches)
 - [The companion](companion)
 - [Moods](moods)
