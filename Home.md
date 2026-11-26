@@ -33,7 +33,7 @@ Everything the README only touches on, one subject per page.
 - [Learning from herself](learning): lessons, episodes, fact cleanup, calibration
 - [Skills (recipes)](skills): jobs she saves the steps of, and a walkthrough turning a script of yours into "check vm health"
 - [Scheduled jobs](jobs): work she does on a timer, and a walkthrough copying a web server's backups to a NAS every week
-- [Patches](patches) (experimental): collecting examples, training a patch (LoRA) for her model, loading it, changing models
+- [Patches](patches) (experimental): collecting examples, training a patch (LoRA) for her model, on her model server too, loading it, changing models
 - [The companion](companion): the whole companion side in one place - persona, every mood and the exact numbers, the lewd and grudge rows, touches, gestures, sounds, settings, recipes
 - [Moods](moods): the moods file, intensity, quick feelings she shows for a moment
 - [Portrait](portrait): Live2D and VRM, looking and thinking
