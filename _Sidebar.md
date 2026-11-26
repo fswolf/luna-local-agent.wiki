@@ -2,6 +2,7 @@
 
 - [Install](install)
 - [Models](models)
+- [Fitting her to your model](tuning)
 - [What she runs on](parts)
 - [Configuration](configuration)
 - [Controls and voice](controls)
