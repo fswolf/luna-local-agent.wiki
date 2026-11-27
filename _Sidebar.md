@@ -20,6 +20,7 @@
 - [Knowledge](knowledge)
 - [Memory](memory)
 - [Her reasoning](reasoning)
+- [How sure she is, thinking twice](thinking)
 - [Learning from herself](learning)
 - [Skills (recipes)](skills)
 - [Scheduled jobs](jobs)

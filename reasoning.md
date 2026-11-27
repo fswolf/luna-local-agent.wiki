@@ -209,6 +209,8 @@ their own small budgets.
 
 ## Adaptive thinking (llama-server)
 
+The practical side, setting it for your model, is on [How sure she is, thinking twice](thinking).
+
 An idea borrowed from [mini-AGI](https://github.com/volotat/mini-AGI):
 stop thinking when another step wouldn't change the answer. Its version
 decides per character, inside the network. Luna's is built from what
@@ -216,16 +218,22 @@ the thought log already measures:
 
 1. **Every turn thinks on a modest budget** (`first_budget`, 1024
    tokens), which also makes easy questions answer sooner.
-2. **If the reply came out shaky on a specific**, meaning a run of
-   coin-flip tokens on a number, a name, a time or a date, the same
-   question is asked again, silently, with the thinking budget lifted
-   (`deep_budget`, -1 = unlimited). Low confidence on average isn't
-   enough: a small model sits under 75% on nearly every chat reply, and
-   its unsure stretches in banter ("leans in closer") are word choice, not
-   doubt about a fact. Another answer would only change the wording.
+2. **If the reply came out shaky**, the same question is asked again,
+   silently, with the thinking budget lifted (`deep_budget`, -1 =
+   unlimited). Shaky means less sure than `rethink_below` on the whole,
+   whatever the reply is about, or surer than that but with a run of
+   coin-flip tokens on a number, a name, a time or a date.
+   **Set `rethink_below` to fit your model.** Every model has its own
+   normal: a 9B sits around 40-50% sure on everyday replies, so at the
+   default 75% every reply gets a second look, and none is ever replaced
+   (see 3). Look at the % on its replies in the thought log and set the bar a
+   little under where most of them sit (0.40 for that 9B). With
+   `deep_budget` at -1 a second look can think for a long while, and her
+   voice waits for it (*Held speech*, below): 2048 keeps the wait short.
 3. **The second answer replaces the first only if it's different and
-   genuinely sure**: above `rethink_below` (75%), at least `min_gain` surer than
-   the first, and with no shaky stretch of its own. Then it takes the
+   genuinely sure**: above `rethink_below`, at least `min_gain` surer than
+   the first, and not shaky on a number or a name of its own (unsure
+   word choice is a small model's normal, and doesn't count). Then it takes the
    first one's place: on screen and in history there's only the corrected
    answer, never the first with the second added after it (she read that
    back as saying everything twice, and started doing it). Otherwise she
@@ -240,7 +248,10 @@ the thought log already measures:
    corrected answer.
 
 **Voting instead (the default, `mode: "vote"`).** Step 2 can be a vote
-in place of one deeper look. On a shaky reply the same question is asked
+in place of one deeper look. The vote only ever swaps a reply for one
+whose facts differ, so it's only taken when a number or a name is shaky,
+never for low certainty alone. For second looks at everyday replies
+(banter, a roleplay) use `mode: "rethink"`, or `"auto"` for both (below). On a shaky reply the same question is asked
 `votes` (2) more times, silently, at the normal budget, and the answers
 are compared. Two answers count as the same when their specifics match
 (numbers, names) or, without specifics, when they say the same thing.
@@ -256,6 +267,11 @@ word and still disagree.
 
 It costs two quick extra answers, only on shaky turns. `/set
 adaptive.mode rethink` goes back to the single deeper second look.
+
+**Both (`mode: "auto"`).** Each shaky reply gets the check that suits it:
+the vote when the shaky part is a number or a name, the deeper rethink
+for everything else. The vote is what catches a wrong fact; rethink is
+what can make an everyday reply better.
 
 **Held speech (`hold_speech`, on by default).** Her voice waits until the
 reply has been checked, so a reply that gets corrected is never half-said:
