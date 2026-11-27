@@ -46,6 +46,16 @@ starts with the conversation as it stands.
   reply through your speakers in her voice; click it again, or Stop, to
   end it, and a new turn cuts it off), and the thumbs. In her replies,
   code shows in a box with its own copy button.
+- **↻ try again**, on her latest reply (or `/retry`): that reply is thrown
+  away and she answers your message again. Only where that's safe to do
+  twice: not after a reply that used a tool (it would run the command, send
+  the email or set the reminder again), not when your message had a file,
+  and not after a guest's turn or once something else has come since. Her
+  mood doesn't read the message a second time, and nothing is picked out
+  of it for her memory or reminders again; the thought log keeps both
+  replies. It works while she's still speaking the old reply (that's cut
+  off), not while she's still writing it, and not while she's walked away.
+  If the new reply fails, the server down say, her first reply comes back.
 - The paperclip sends one picture (jpg, png, webp, up to 10 MB) or one text,
   Markdown or PDF file with your message. Pasting a picture or dropping a file
   on the page works too. A picture needs a model that can see.
@@ -139,7 +149,8 @@ Slash commands:
 | `/conclusions` | What she's concluded about each person from talking to them ([memory.md](memory#conclusions)): `/conclusions <name>` (or `me`), `why <n>`, `wrong <n>`, `restore <n>` |
 | `/profile` | Her short profile of you and each person she knows ([memory.md](memory#profiles)): `/profile <name>` (or `me`), `rebuild`, `forget <name>` |
 | `/offers` | What she's noticed on her own to offer you ([offers.md](offers)): `/offers now`, `on`, `off`, `unmute` |
-| `/good`, `/fix <reply>` | Keep her last reply, or your better version, as an example for her patches ([patches.md](patches)); `/examples` shows the count and the page |
+| `/good`, `/fix <reply>` | Keep her last reply, or your better version, as an example for her patches ([patches.md](patches)); `/examples` shows the count and the page. |
+| `/retry` | Her last reply again, like ↻ on the chat page |
 | `/facts` | What she remembers: `/facts all`, `/facts retired`, `/facts unsure`, `/facts log` (every change and who made it; `/facts log 42` for one fact), `/facts pin 42` (always in front of her; `unpin`, `pinned`) |
 | `/skills` | Recipes she's saved: `/skills show`, `forget`, `restore <n>` |
 | `/projects` | Ongoing work: `/projects show`, `done`, `pause`, `resume`, `drop <n>`, `wrong <note>`, `unplan <n>` |
