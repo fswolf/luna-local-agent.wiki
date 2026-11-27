@@ -51,7 +51,10 @@ starts with the conversation as it stands.
   on the page works too. A picture needs a model that can see.
 - When a tool asks first (writing a file, running a command), the question
   shows in the page with Allow and Deny. Answering it in either place answers
-  it in both.
+  it in both. If you're in another window when she asks, a desktop notification
+  says so; clicking it brings her chat back. Your browser asks once whether to
+  allow notifications, the first time you click in her chat. `tools.notify_asks`
+  in settings turns it off.
 - Your messages are on the left, hers in the middle, and her own notes (a
   tool she ran, a vote, a summary of last time) in small yellow boxes on the
   right; click a long one to open it.
@@ -137,7 +140,7 @@ Slash commands:
 | `/profile` | Her short profile of you and each person she knows ([memory.md](memory#profiles)): `/profile <name>` (or `me`), `rebuild`, `forget <name>` |
 | `/offers` | What she's noticed on her own to offer you ([offers.md](offers)): `/offers now`, `on`, `off`, `unmute` |
 | `/good`, `/fix <reply>` | Keep her last reply, or your better version, as an example for her patches ([patches.md](patches)); `/examples` shows the count and the page |
-| `/facts` | What she remembers: `/facts all`, `/facts retired`, `/facts unsure`, `/facts log` (every change and who made it; `/facts log 42` for one fact) |
+| `/facts` | What she remembers: `/facts all`, `/facts retired`, `/facts unsure`, `/facts log` (every change and who made it; `/facts log 42` for one fact), `/facts pin 42` (always in front of her; `unpin`, `pinned`) |
 | `/skills` | Recipes she's saved: `/skills show`, `forget`, `restore <n>` |
 | `/projects` | Ongoing work: `/projects show`, `done`, `pause`, `resume`, `drop <n>`, `wrong <note>`, `unplan <n>` |
 | `/situation` | The live lines she sees each turn (window, music, load, plugins, next reminder, what's in her hands, clothes that are off) |
