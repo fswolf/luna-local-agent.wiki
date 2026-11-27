@@ -301,14 +301,20 @@ A third dial, **desire**, from 0 to 1.
 
 | What | Desire |
 |---|---|
-| A flirty message (field 5 = 1) | **+0.12** |
-| An openly intimate one (field 5 = 2) | **+0.22** |
+| A flirty message (field 5 = 1) | **+0.15** |
+| An openly intimate one (field 5 = 2) | **+0.28** |
 | A clearly affectionate one (rating 2+) | **+0.04** more |
 | Repeats | divided by (1 + 0.2 × recent kind words) |
 | Every turn | **−0.02** |
 | Time, talking or not | halves every `mood.desire_minutes` (**20**) |
 | Any hostile message | **back to 0** at once |
 | Warmth below warm (0.35) | **back to 0** - desire only lives at warm and above |
+
+Your `*actions*` count toward field 5, not only what you say: in a roleplay that's
+where most of it is. A small model doesn't always keep the six fields in order
+("3 + = 2 2 5 normal"); when the slot before the last word isn't a score, field 5 is
+read where it should be. Before that, the most explicit turns of a scene read as 0,
+and an evening's roleplay never reached the heated row.
 
 **Getting in:** warmth very warm (≥ 0.66) **and** desire ≥ `lewd.enter`
 (**0.6**). Energy picks teasing, frisky or heated. In practice that's
@@ -679,6 +685,25 @@ them that way), her clothes can come off and go back on, piece by piece:
 off hides it; nothing reloads. The robot has nothing that comes off. See
 *Clothes* in [Portrait](portrait) for the pose studio's tab.
 
+A VRoid export works as it is: its clothes are found by VRoid's own material
+names. Any other VRM model works with a file next to it naming its pieces,
+`<model>.outfits.json`, by part of each material's name:
+
+```json
+{"pieces": {"Jacket": "top", "Skirt": "bottoms", "Bra": "bra", "Panties": "panties"}}
+```
+
+The labels are top, tie, bottoms, shoes, socks, bra and panties. Each name is
+a whole word of the material's name, capitals as they are ("Bra" is in
+"Underwear_Bra", not in "Hair_Braid"). A material named there is clothing
+whatever it's called; anything not named stays on.
+The same file fixes a VRoid piece the code guessed wrong.
+
+Which way it changes in a conversation is `portrait.clothes` on the settings
+page: *keywords* (your plain words and her written actions, the best fit for a
+small model), *tags* (she also picks `[top_off]` and so on herself), *gestures*
+(follows the gestures setting) or *off*.
+
 **Underwear that comes off** needs a model where the bra and panties are
 pieces of their own. VRoid paints underwear onto the skin, so a plain VRoid
 export never has that: on one, "strip" stops at the underwear, and a
@@ -695,7 +720,7 @@ everything, with the same rules as any piece below.
 | How | Example |
 |---|---|
 | You ask, in plain words | take off your top, lose the tie, take off your shoes and socks, strip, get dressed, put your shirt back on; on a model with underwear pieces also take off your bra, your panties, your underwear (both), get naked |
-| She does it herself | `*slips her top off*`, `*kicks off her shoes*`, `*pulls her shirt back on*`, `*gets dressed*`, `*slips out of her panties*`, `*gets naked*` in her reply |
+| She does it herself | `*slips her top off*`, `*kicks off her shoes*`, `*pulls her shirt back on*`, `*gets dressed*`, `*slips out of her panties*`, `*gets naked*` in her reply, or in the first person the way she writes in a roleplay: `*unhooks my bra*`, `*slips out of my shorts*`, `*pulls my panties back into place*` |
 | She picks a tag (tags mode) | `[top_off]`, `[undress]`, `[top_on]`, `[dress]`, `[bra_off]` |
 | `/outfit` | `/outfit underwear`, `/outfit bare`, `/outfit dressed`, `/outfit off tie`, `/outfit on top`; on its own it says what she's wearing |
 | `/blanket` | `/blanket on`, `/blanket off`, or `/blanket` to swap: a plaid blanket round her shoulders that moves with her |
