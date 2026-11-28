@@ -23,6 +23,7 @@
 - [How sure she is, thinking twice](thinking)
 - [Learning from herself](learning)
 - [Skills (recipes)](skills)
+- [Projects](projects)
 - [Scheduled jobs](jobs)
 - [Patches (experimental)](patches)
 - [The companion](companion)
