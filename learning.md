@@ -160,7 +160,7 @@ she did last time, and asked what she feels like doing:
 | `read` | The next few pages of something in her knowledge folders, picking up where she left off, and a few lines on it. Files marked as spoilers are left alone |
 | `look_up` | Something she got curious about in a recent conversation, searched on the web (only with `web_search.enabled`), and a few lines on what she found |
 | `journal` | A few lines on how her day's going |
-| `wear` | Which underwear set to have on: only on a model with sets (`outfits.json`, see [Companion](companion#her-clothes)) and while her portrait is open. Just the picture on the bra and panties; nothing comes off |
+| `wear` | Which underwear set to have on, a new one or keeping the one she has on (the set she names in her reason is the one she gets): only on a model with sets (`outfits.json`, see [Companion](companion#her-clothes)) and while her portrait is open. Just the picture on the bra and panties; nothing comes off |
 | `rest` | Nothing |
 
 She answers with one of them and a sentence on why. What she did, why, and
@@ -256,8 +256,8 @@ Paused projects: #2 build a Zork primer
   `/projects drop <n>` hides one and `/projects restore <n>` brings it
   back. `/projects dropped` lists the hidden ones.
 - **Fixing a wrong note:** `/projects show <n>` numbers each note.
-  `/projects wrong <note>` marks one wrong (kept, never shown to her on a
-  game turn again), and `/projects unplan <n>` clears her plan so she
+  `/projects wrong <note>` marks one wrong (kept, never shown to her
+  again; `/projects right <note>` undoes it), and `/projects unplan <n>` clears her plan so she
   makes a new one.
 
 Stored in `agent/projects.db` (gitignored). At most six active at once.

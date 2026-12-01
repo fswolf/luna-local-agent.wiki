@@ -717,6 +717,14 @@ switch to yourself. On it, "strip" still means down to her
 underwear, and "get naked" (`/outfit bare`, her `*gets naked*`) is
 everything, with the same rules as any piece below.
 
+Underwear under clothes is hidden while they're on, since it sits a hair off
+the skin and would poke through her shorts. It shows the moment the top or
+bottoms come off, and it still counts as worn (she still knows which set
+she has on). What covers what is `covers` in the model's `outfits.json`,
+by label: `{"top": ["bra"], "bottoms": ["panties"]}` when the file doesn't
+say. A model with a skirt you can see up would use `"covers": {"top":
+["bra"]}`, and `"covers": {}` turns it off.
+
 **Underwear sets** are the same bra and panties in other pictures. Her own
 white set is built into `human.vrm`; the others (midnight, sakura, mint,
 lavender) are pictures in `models/luna/sets/`, listed in
@@ -735,7 +743,9 @@ them). The portrait remembers it for that model. Any model can have sets
 this way; Cards don't carry them. She can also pick one herself in her free
 time ([Learning](learning#free-time-what-she-picks-herself)), and her
 situation line always says which set she has on ("Wearing: your clothes
-(underwear: the mint set)"), so she can answer if you ask.
+(underwear: the mint set)"), so she can answer if you ask. In tame mode
+it's left out while she's fully dressed, so it isn't there to bring up on
+stream.
 
 | How | Example |
 |---|---|

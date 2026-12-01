@@ -186,7 +186,7 @@ forgotten fact lives on. The log keeps the newest 50,000 changes.
 
 `/facts` shows what's stored, and `memory-manager/` is the editor:
 
-<img width="900" alt="The memory page, About you tab: the facts, with add, edit, retire and delete" src="https://raw.githubusercontent.com/fswolf/luna-local-agent/main/assets/memory-manager.png" />
+<img width="900" alt="The memory page, Long-term facts tab: the facts, with add, edit, retire and delete" src="https://raw.githubusercontent.com/fswolf/luna-local-agent/main/assets/memory-manager.png" />
 
 ```bash
 /memory                        # in Luna, or: memory-manager/start.sh
@@ -197,13 +197,15 @@ search, add, edit, confirm, retire, restore and delete (forget) facts. It's safe
 while she's running: an edit is in her next prompt. Your preferences
 (what she calls you, nicknames, what to avoid) aren't here: they're
 `user_preferences` in agent.json, under **Who she is** on the settings
-page ([Companion](companion#who-she-is-agentjson)). The page has six
-tabs: **About you** (the facts), **What she's concluded** (her conclusions
+page ([Companion](companion#who-she-is-agentjson)). The page has these
+tabs: **Long-term facts** (what she knows, mostly about you), **What she's concluded** (her conclusions
 about each person, with the ones set aside below), **Retired** (facts that
 stopped being true, with a restore button), **Her notebook** (how she feels about
 each game she's played, her notes on past conversations and game
 sessions, game ones marked), **Her lessons** (what she's learned, with
-retired ones below), each row with a forget, retire or edit button, and
+retired ones below), each row with a forget, retire or edit button,
+**Her journal** (her free time), **Her projects** and **Her recipes**
+(see [Projects](projects#your-controls) and [Skills](skills#your-controls)), and
 **History** (every change to the facts, newest first, with who made it). The
 tab is in the address, so `/memory/#lessons` opens straight to it. Facts
 are about you; the notebook is about her (see [learning](learning)).
