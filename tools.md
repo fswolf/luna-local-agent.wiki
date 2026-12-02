@@ -33,8 +33,8 @@ blurred here). Click a long one to read all of it.
 | `system_status` | Free VRAM, GPU temp and load, RAM, disk, loaded model |
 | `system_health` | Is anything wrong: load, RAM and swap, every disk, temperatures, failed services, errors since boot ([Sysadmin](sysadmin#health-and-crashes)) |
 | `last_boot` | How the last session ended: normal shutdown or a freeze, and the likely cause from the log ([Sysadmin](sysadmin#health-and-crashes)) |
-| `list_files` / `read_file` | Look around and read, anywhere under `~` minus the deny list |
-| `write_file` / `edit_file` | Create or change a file: **you approve each one on screen** |
+| `list_files` / `read_file` | Look around and read, anywhere under `~` minus the deny list. |
+| `write_file` / `edit_file` | Create or change a file: **you approve each one on screen**. Stopping her while she's still writing a call (a whole page into `write_file`) runs nothing |
 | `run_command` | Run a shell command: **you approve every one, no allow-all** |
 | `find_device` / `scan_network` | A machine's IP on your network, by name or MAC, remembered by MAC ([Sysadmin](sysadmin#finding-machines-on-your-network)) |
 | `check_email` / `read_email` / `search_email` | Your inbox. Reading never marks anything read ([Email](email)) |
@@ -430,7 +430,13 @@ a model without tool support degrades rather than breaks.
 ```
 
 `max_rounds` caps how many times the model may call tools before it has
-to answer in words.
+to answer in words. Each round can hold several calls (both files read at
+once), but a small model often makes one call a round and looks around
+first, so a job like "read the HTML and the CSS, then fix both" can need
+five or six. Running out partway, she's told so and says what's left;
+you say carry on. This is separate from the follow-through's six passes
+([Reasoning](reasoning)), which only count times she's sent back
+after announcing a step she didn't take.
 
 > Web results are untrusted text. They're handed to the model labelled
 > as data to summarize, never as instructions: worth remembering before

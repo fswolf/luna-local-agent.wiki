@@ -49,9 +49,10 @@ on a phone), so you can keep any of her recent replies, not only the last one:
 
 - Thumbs up keeps the reply as it is, like `/good`.
 - Thumbs down asks how it should have gone. Type your version and it's kept like `/fix`; leave it
-  empty ("Just mark it bad") and the reply is kept as a bad example. A bad example is never
-  trained on as it is (it's dropped), but it's kept: a later kind of training learns from
-  good and bad replies side by side.
+  empty ("Just mark it bad") and the reply is kept as a bad example: a reply not to give.
+  Training learns from those too (KTO, below). Your version or a note still teaches more,
+  since it shows what she should do instead, and when you fix a reply, what she said is
+  kept beside it as a reply not to give.
 - Or type a note instead of the reply and press **She rewrites it**: "a playful no, she's
   not in the mood", "shorter, and tease me back". Her own model writes the reply from the
   same moment (the same prompt, her reply and your note), on your machine only, never a
@@ -78,13 +79,26 @@ Only your own turns can be kept. Not a guest's or a stranger's, not stream chat 
 Discord, not a game or a job.
 
 **Turns where she used tools** are kept whole: each call she made, what came back, and her
-answer after it, with the tools she was offered, so training sees what she saw. Your
+answer after it, with the tools she was offered, so training sees what she saw. A turn
+where she called nothing keeps the tools she was offered too: "I'm going to read the
+files~" with `read_file` right there is only a bad reply if training can see it was there.
+(Ratings from before 2026-12-01 don't have that list; the export says how many.) Your
 version replaces the answer after the tools; the calls stay as she made them. What came
 back is never learned (it's the tool's words, not hers). Her calls are learned only where
 the model's chat template writes them the way she would: Qwen's drops the thinking from
 calls before her answer, so on Qwen the calls are context and her answer is what's learned.
-A tool turn that was put right afterwards (a second look or a follow-through added to it)
-or stopped partway can't be kept: it shows Copy only.
+**A turn she was sent back on** (she said "I'm going to read the files~" and stopped, and
+the follow-through sent her back to do it) is kept as what she should have done the first
+time: your message, every call she made across the passes in order, and her answer at the
+end. The note that sent her back isn't in it, and a read she was told to repeat ("read it
+again first") is kept once, unless something was changed in between. What she said
+before she was sent back, after the calls she'd made by then, is kept beside it as a reply
+not to give, the same as the original of a fixed reply. So one thumbs up on such a turn is
+a good example and a bad one: exactly the lesson. A thumbs down keeps only what she said
+first, as bad. Your version replaces her answer at the end; what she said first is still
+the bad half. On the examples page it says which part is which.
+A turn stopped partway, out of tool rounds, or where a pass failed or took a screenshot
+can't be kept: it shows Copy only.
 
 A first patch wants **300 to 500** examples. There's no rush: they keep.
 
@@ -93,7 +107,13 @@ A first patch wants **300 to 500** examples. There's no rush: they keep.
 `http://127.0.0.1:8792/examples/` (also in the Pages pane, and linked from `/examples`).
 Newest first, each with what you said, her reply, and your version if you fixed it.
 
-- **Approve** or **Drop**: a dropped example stays on the page but is never trained on.
+- **Approve**, **Bad** or **Drop**. Approved is a reply to give. Bad is a reply not to give,
+  the same as a thumbs down: training learns from it (KTO). Marking one with your version
+  (or her rewrite) bad keeps what she said and lets the version go, since it was meant to be
+  the good one. Dropped stays on the page but is never trained on either way: Drop means
+  "leave it out", Bad means "not this". Approving a bad one makes it a good one.
+- When the problem is that she didn't use her tools, mark it **Bad**: a version or a note
+  can only change her words, not add the calls she should have made.
 - **Edit** the reply in place; her original is kept beside it.
 - Each reply can be kept once: `/good` twice keeps it once, and `/fix` after `/good` turns
   that example into your version.
@@ -109,14 +129,45 @@ her model servers or LM Studio still hold a model (`FORCE=1` to try anyway).
 
 ```
 training/train.sh gesture --check    check first: lists anything missing
+training/train.sh gesture --dry-run  a few steps on a small model: the container, the card and the method work
 training/train.sh gesture            (or habit) the real run, overnight
 ```
 
+### Thumbs down: KTO
+
+Plain training (SFT) learns replies to give: there's no way to tell it "not this", so on
+its own a thumbs down would teach nothing. KTO (Kahneman-Tversky Optimisation) learns
+from both, one example at a time, no pairs needed: your thumbs up, versions and her
+rewrites as replies to give, your thumbs down (and the replies you corrected) as ones not
+to give. For each it compares how likely the reply is with the patch and without it (the
+same model with the patch switched off, so no second copy of the model in memory), and
+moves the patch to make the good ones likelier and the bad ones less likely. Good and bad
+are weighted by how many of each there are, so a pile of thumbs down doesn't drown the
+thumbs up.
+
+`METHOD` in `training/train.env`: `auto` (the default) uses KTO when the export has both
+kinds and plain training when there are only replies to give; `kto` or `sft` to choose.
+`BETA` (0.1) is how far KTO lets the patch move from the model. A style patch always
+trains plainly. At the end of a KTO run it prints the average reward of the last replies
+to give and not to give: the first above the second is it learning. Both go in the
+patch's `.json` (`reward_good`, `reward_bad`).
+
+KTO scores each reply before training (the model before the patch) and again every step,
+so a run takes a bit longer than plain training, in the same memory: only the reply's
+tokens are scored, never logits for the whole prompt.
+
+`--dry-run` trains a few steps (`DRY_STEPS`, 4) on a small model (`DRY_BASE`,
+Qwen2.5-0.5B-Instruct, downloaded once) with your exported examples and the method it
+would pick, then stops: nothing is converted or put in `server/llama/patches`. It needs
+the card free like a real run. Do one after an update to the trainer, before leaving a
+real run overnight.
+
 What it does:
 
-1. Exports your approved examples (`python3 -m training.export gesture` does just this
-   step). About one in ten is held back for testing and never trained on, the same ones
-   every time.
+1. Exports your examples (`python3 -m training.export gesture` does just this step): the
+   approved ones as replies to give, thumbs down and the replies you corrected as ones not
+   to give. About one in ten is held back for testing and never trained on, the same ones
+   every time, a corrected reply and your version always on the same side.
 2. Builds the trainer container the first time (`training/Containerfile`: Unsloth with
    PyTorch for ROCm, in podman or docker), so nothing is installed on your system.
 3. Trains, in the container, with your graphics card passed through. It prints how many
@@ -156,7 +207,7 @@ In `training/train.env`. Any of them can also be given on the command line, like
 | `RANK` | 16 | How much the patch can change. Small, so she picks up the habit without forgetting other things |
 | `EPOCHS` | 2 | Passes over the examples |
 | `LR` | 1e-4 | Learning rate: low and gentle |
-| `MAX_LEN` | 8192 | Tokens. Longer examples are left out; the run says how many. Lower it if memory runs out |
+| `MAX_LEN` | 16384 | Tokens. Longer examples are left out; the run says how many. Her whole prompt counts, and the tools she was offered: a tool turn is often 11k to 21k. Lower it if memory runs out |
 | `LOAD_4BIT` | 1 | Loads the model in 4 bits so a 9B fits a 16 GB card |
 | `ENGINE` | podman, else docker | What runs the trainer |
 | `ROCM` | rocm6.4 | The PyTorch build in the container: rocm6.4 for ROCm 6 drivers, rocm7.2 for 7 |
@@ -300,7 +351,7 @@ with Docker. What it ran into, all handled in the scripts now:
 | `unexpected keyword argument 'warmup_ratio'` | Transformers 5 dropped it: `train.py` passes `warmup_steps` and only the settings the installed version takes |
 | `AssertionError: expected size ... stride ...` in `_scaled_dot_product_flash_attention_backward` on the first step | PyTorch's compiler got the attention step's memory layout wrong on ROCm. Off for training by default now; `COMPILE=1` in `train.env` tries it again |
 | `FileNotFoundError` writing the `.gguf` | `server/llama` was a link to `~/luna/llama`, outside the folder the container sees. `train.sh` mounts the link's real folder now |
-| 7 of 14 examples left out | longer than `MAX_LEN` (8192 tokens) |
+| 7 of 14 examples left out | longer than `MAX_LEN` (16384 tokens) |
 | `causal_conv1d is not installed` | a warning only: part of Qwen3.5 uses PyTorch's slower, correct fallback |
 
 If the conversion fails after training, run the same command again the same day: a
