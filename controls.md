@@ -12,7 +12,9 @@
 | Esc | Close a pane or popup and go back to the conversation; in the conversation it does nothing |
 | Ctrl+Q | Quit (Ctrl+C too) |
 
-**Pages** (Tab once) opens her pages: the chat, the portrait, the OBS
+**Pages** (Tab once) starts with the roleplay switch (Enter flips it:
+no tools in your conversation but her toys', see
+[Tools](tools#roleplay-mode)), then opens her pages: the chat, the portrait, the OBS
 address, the pose studio (the debug viewer, for making and trying
 gestures), settings, the live monitor, her thoughts, her memory, the
 help (every command and key, searchable) and any page a plugin adds, like
@@ -55,7 +57,7 @@ starts with the conversation as it stands.
 - While she's answering, the send button turns into Stop.
 - Under each of her replies: copy, **say it again** (the speaker plays that
   reply through your speakers in her voice; click it again, or Stop, to
-  end it, and a new turn cuts it off), and the thumbs. In her replies,
+  end it, and a new turn cuts it off; it works with her voice off too), and the thumbs. In her replies,
   code shows in a box with its own copy button.
 - **↻ try again**, on her latest reply (or `/retry`): that reply is thrown
   away and she answers your message again. Only where that's safe to do
@@ -274,7 +276,8 @@ Switch off `tts.enabled` (the settings pane, Tab three times, or
 speech server keeps running, so switching it back on is instant.
 Switched off while she's talking, she stops at the end of the sentence,
 and the TTS line at the top says "voice off". Alarms still ring, and
-stations speak on their own.
+stations speak on their own. The speaker under a reply still plays it:
+off means she doesn't say every reply, not that you can't hear one.
 
 ---
 
