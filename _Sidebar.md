@@ -14,6 +14,7 @@
 - [Vision](vision)
 - [People in the house](people)
 - [Relay stations](stations)
+- [Stack-chan](stack-chan)
 - [Scheduling: what to use when](scheduling)
 - [Reminders and alarms](reminders)
 - [Calendar](calendar)
