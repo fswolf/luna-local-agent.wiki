@@ -143,7 +143,11 @@ without you opening the router page. `find_device` looks, in order:
    everything that's on shows up in the neighbor table, even machines
    that ignore ping. Then names: your router's DNS, and each machine
    asked directly over mDNS what it calls itself, since the router rarely
-   knows that Unraid is `UnraidTower.local` and the tower does. A partial
+   knows that Unraid is `UnraidTower.local` and the tower does. Anything
+   still unnamed is asked over NetBIOS (Windows machines, Samba and NAS
+   boxes give their SMB name) and UPnP (smart TVs, Chromecasts, printers
+   and routers give their own friendly name, like "[TV] Samsung 5 Series").
+   Phones with a private MAC usually answer none of these. A partial
    name is enough: "unraid" or `unraid.local` finds `UnraidTower.local`.
    About four seconds.
 
@@ -168,6 +172,13 @@ idle time, about once an hour once nobody has said anything for ten
 minutes, and keeps what she finds in `agent/netmap.db`: each device's IP,
 MAC, name, and when it was first and last seen.
 
+<img width="1011" alt="The Network page: the 192.168.0.0/24 subnet in the middle with fifteen devices on a ring around it, the gateway as a square, named devices, offline ones in grey and this computer in pink" src="https://raw.githubusercontent.com/fswolf/luna-local-agent/main/assets/network-map.png" />
+
+- **The Network page** (her menu's **Network**, shown while the map is on) draws
+  it: this computer in the middle, a hub for each subnet, a dot for each device
+  (green online, grey offline, ringed pink when new today). Under it is a card
+  per device with its address, MAC, what answered on it and when it was seen.
+  Search, filter by online, offline or new, and **Look now** runs a look straight away.
 - **`network_map`** answers from the map at once, with no scan: "what's
   been on the network today?", "what's offline?", "anything new?".
 - **`find_device`** finds machines that are off right now too: "the TV
