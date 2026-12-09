@@ -19,6 +19,7 @@
 - [Scheduling: what to use when](scheduling)
 - [Reminders and alarms](reminders)
 - [Calendar](calendar)
+- [Weather](weather)
 - [Offers](offers)
 - [Knowledge](knowledge)
 - [Memory](memory)
