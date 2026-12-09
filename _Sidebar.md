@@ -38,6 +38,7 @@
 - [Gestures](gestures)
 - [Textures](textures)
 - [Home automation](home)
+- [Jellyfin (TV remote)](jellyfin)
 - [Offline library](library)
 - [Sysadmin](sysadmin)
 - [Plugins](plugins)
