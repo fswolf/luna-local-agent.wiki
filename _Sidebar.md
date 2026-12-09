@@ -1,6 +1,7 @@
 **[Luna](Home)**
 
 - [Install](install)
+- [Platforms: Linux, macOS, Windows](platforms)
 - [Models](models)
 - [Fitting her to your model](tuning)
 - [What she runs on](parts)
