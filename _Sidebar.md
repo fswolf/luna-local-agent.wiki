@@ -40,6 +40,7 @@
 - [Textures](textures)
 - [Home automation](home)
 - [Jellyfin (TV remote)](jellyfin)
+- [Meshtastic (mesh radio)](mesh)
 - [Offline library](library)
 - [Sysadmin](sysadmin)
 - [Plugins](plugins)
