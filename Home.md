@@ -30,6 +30,7 @@ Everything the README only touches on, one subject per page.
 - [Reminders and alarms](reminders)
 - [Calendar](calendar): Google Calendar, CalDAV, calcurse or any iCal feed: what's on, adding, changing and deleting events, and reminder offers
 - [Weather](weather): now, today, tomorrow or the week, from Open-Meteo with no account or key; today's weather in her situation
+- [Lists](lists): shopping, to-do and any other, ticked off on your phone at the store
 - [Offers](offers): things she notices on her own (a full disk, a date coming up) and offers to help with
 - [Knowledge](knowledge): your notes, manuals and PDFs as something she can look things up in
 - [Memory](memory): facts, recall by meaning, the memory manager, conversation history
