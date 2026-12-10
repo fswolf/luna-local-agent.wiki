@@ -1,85 +1,85 @@
 # Luna's documentation
 
-Luna is a persistent-state agent manager: one mind built from several
-local models working together ([what she runs on](parts)), with
+Luna is a persistent-state agent manager: one harness running several
+local models together ([what it runs on](parts)), with
 memory and moods that carry on between sessions, heavy tooling, research,
-and learning from her own turns. The companion, the assistant and the
-streamer are faces on that same agent, picked with presets.
+and learning from its own turns. The companion, the assistant and the
+streamer are personas on that same harness, picked with presets.
 
 Everything the README only touches on, one subject per page.
 
 - [Install](install): the installer, the model picked for your GPU, LM Studio or llama.cpp, the voice server, first run
 - [Platforms](platforms): what works on Linux, macOS and Windows, what doesn't yet, and the plan to fix it
 - [Models](models): which models work, what's been tested, graphics memory, quants, context, using your own
-- [Fitting her to your model](tuning): what to set for your model's quant and context, what small models get wrong, why roleplay is mostly the agent file
-- [What she runs on](parts): the six pieces (chat model, vision, embedding, reranker, hearing, voice), what each costs, how to leave one out or move it, and how she scales from a 9B on your desktop to a 70B on a server
+- [Fitting it to your model](tuning): what to set for your model's quant and context, what small models get wrong, why roleplay is mostly the agent file
+- [What it runs on](parts): the six models (chat model, vision, embedding, reranker, speech to text, text to speech), what each costs, how to leave one out or move it, and how it scales from a 9B on your desktop to a 70B on a server
 - [Configuration](configuration): the settings page and presets, config.json, changing settings live, logging
 - [Controls and voice](controls): keys, voice modes, speech detection, barge-in, wake word
-- [Tool calling](tools): every tool, her own manual, turning them off, MCP servers
+- [Tool calling](tools): every tool, the built-in manual, turning them off, MCP servers
 - [Files and commands](files): reading, writing with approval, allow-all, run_command
 - [Web](web): search, research, reading pages
-- [Asking a bigger model](ask): she asks Claude, Grok or ChatGPT when you tell her to
+- [Asking a bigger model](ask): one question to Claude, Grok or ChatGPT when you ask for it
 - [Email](email): checking, reading and searching your inbox, sending with your OK
 - [Vision](vision): looking at your screen, the webcam, noticing you're there
 - [People in the house](people): who's talking, by voice or face, and their own memories
-- [Who she's talking to](who): how every turn is matched to a person, and what changes for a guest
-- [Relay stations](stations): talk to her from another room on a phone or tablet, with the [Android app](https://github.com/fswolf/luna-station-android) or in the browser
-- [Stack-chan](stack-chan): an M5Stack Stack-chan robot as a station, with her line face on its screen
+- [Who is talking](who): how every turn is matched to a person, and what changes for a guest
+- [Relay stations](stations): talk from another room on a phone or tablet, with the [Android app](https://github.com/fswolf/luna-station-android) or in the browser
+- [Stack-chan](stack-chan): an M5Stack Stack-chan robot as a station, with the line face on its screen
 - [Station API](station-api): for app developers, what a station app sends and gets back
 - [Scheduling](scheduling): reminders, alarms, tasks and jobs side by side, and which to use
 - [Reminders and alarms](reminders)
 - [Calendar](calendar): Google Calendar, CalDAV, calcurse or any iCal feed: what's on, adding, changing and deleting events, and reminder offers
-- [Weather](weather): now, today, tomorrow or the week, from Open-Meteo with no account or key; today's weather in her situation
+- [Weather](weather): now, today, tomorrow or the week, from Open-Meteo with no account or key; today's weather in the situation block
 - [Lists](lists): shopping, to-do and any other, ticked off on your phone at the store
-- [Offers](offers): things she notices on her own (a full disk, a date coming up) and offers to help with
-- [Knowledge](knowledge): your notes, manuals and PDFs as something she can look things up in
+- [Offers](offers): things the watchers find (a full disk, a date coming up), offered as help
+- [Knowledge](knowledge): your notes, manuals and PDFs as a searchable source
 - [Memory](memory): facts, recall by meaning, the memory manager, conversation history
-- [Her reasoning](reasoning): thought log, token confidence, adaptive thinking, introspection
-- [How sure she is, thinking twice](thinking): what her certainty means, what moves it, second looks for your model, ↻
-- [What she nearly said](branching): branching a reply from a word she wasn't sure of, and the self-copy flag
-- [Learning from herself](learning): lessons, episodes, fact cleanup, calibration
-- [Skills (recipes)](skills): jobs she saves the steps of, and a walkthrough turning a script of yours into "check vm health"
+- [Reasoning](reasoning): thought log, token probabilities, adaptive thinking, introspection
+- [Confidence and second looks](thinking): what the percentage means, what moves it, second looks for your model, ↻
+- [Alternative replies](branching): branching a reply from a low-probability word, and the self-copy flag
+- [Learning from past turns](learning): lessons, episodes, fact cleanup, calibration
+- [Skills (recipes)](skills): saved steps of jobs that worked, and a walkthrough turning a script of yours into "check vm health"
 - [Projects](projects): work that spans sessions, and background work on a folder while you're away, checked and committed step by step
-- [Scheduled jobs](jobs): work she does on a timer, and a walkthrough copying a web server's backups to a NAS every week
-- [Patches](patches) (experimental): collecting examples, training a patch (LoRA) for her model, on her model server too, loading it, changing models
+- [Scheduled jobs](jobs): unattended work on a timer, and a walkthrough copying a web server's backups to a NAS every week
+- [Patches](patches) (experimental): collecting examples, training a patch (LoRA) for the chat model, on the model server too, loading it, changing models
 - [The companion](companion): the whole companion side in one place - persona, every mood and the exact numbers, arousal and the grudge row, touches, gestures, sounds, settings, recipes
-- [Moods](moods): the moods file, intensity, quick feelings she shows for a moment
+- [Moods](moods): the moods file, intensity, short reactions shown for a moment
 - [Portrait](portrait): Live2D and VRM, looking and thinking
-- [Cards](cards): her look as a picture, to switch looks or share one
+- [Cards](cards): the avatar's look as a picture, to switch looks or share one
 - [Hologram fans](fans): Luna live on an HDMI or Holoscope WiFi fan
-- [Music](music): she plays songs from your music folder, hears what kind of music is playing and dances to it
-- [Textures](textures): new clothes, irises and skin for her 3D model from UV templates, through ComfyUI
-- [Gestures](gestures): how her body moves, and writing your own
+- [Music](music): plays songs from your music folder, detects what kind of music is playing, and the avatar dances to it
+- [Textures](textures): new clothes, irises and skin for the 3D avatar from UV templates, through ComfyUI
+- [Gestures](gestures): how the avatar moves, and writing your own
 - [Home automation](home): Home Assistant on your own network, setup, what always asks, local devices
 - [Jellyfin (TV remote)](jellyfin): play and control shows, movies and music on your TVs through your own Jellyfin server
-- [Meshtastic (mesh radio)](mesh): read, search and send messages on a LoRa mesh, and talk to her from your handheld with no internet
+- [Meshtastic (mesh radio)](mesh): read, search and send messages on a LoRa mesh, and talk to the agent from your handheld with no internet
 - [Offline library](library): Wikipedia and other reference books on your own disks through Kiwix, no internet needed
 - [Sysadmin](sysadmin): looking after your machines, scheduled checks, other boxes over SSH, helper scripts (health, backups, CVEs, updates, website security), from your phone
 - [Plugins](plugins): how they work, writing your own, scheduled jobs and Discord
 - [Stream chat](chat): pomf.tv, Twitch, YouTube and IRC, and what viewers can and can't reach
-- [Games](games): chess, Minecraft, her text adventure library (Zork I to III, Starcross, Planetfall, The Hitchhiker's Guide), Vibe City, REALITI, Game Boy, playing on her own
+- [Games](games): chess, Minecraft, the text adventure library (Zork I to III, Starcross, Planetfall, The Hitchhiker's Guide), Vibe City, REALITI, Game Boy, unattended play
 - [Home and devices](devices): Home Assistant, Lovense, toys of most brands through Intiface Central
 - [Development](development): project structure, extras
 
 ---
 
-## See inside her
+## See inside it
 
-<img width="1210" alt="Luna's web window: the chat on the left, with her replies in the middle, your messages on the left and her notes in small yellow boxes on the right, beside her portrait reading a book in her room" src="https://raw.githubusercontent.com/fswolf/luna-local-agent/main/assets/web-ui.jpg" />
+<img width="1210" alt="Luna's web window: the chat on the left, with the replies in the middle, your messages on the left and the agent's notes in small yellow boxes on the right, beside the portrait reading a book in its room" src="https://raw.githubusercontent.com/fswolf/luna-local-agent/main/assets/web-ui.jpg" />
 
-[Web UI](controls#chatting-in-the-browser): `./start_web.sh` for a window of her own with no terminal, or /chat beside the terminal. The same conversation either way, and the same header on every page: her logo opens the menu, Online what she's running on.
+[Web UI](controls#chatting-in-the-browser): `./start_web.sh` for a window of its own with no terminal, or /chat beside the terminal. The same conversation either way, and the same header on every page: the logo opens the menu, Online shows the model and servers in use.
 
-<img width="1210" alt="The live view: her reply streaming in, each word shaded by how sure she was" src="https://raw.githubusercontent.com/fswolf/luna-local-agent/main/assets/live-view.png" />
+<img width="1210" alt="The live view: the reply streaming in, each word shaded by its probability" src="https://raw.githubusercontent.com/fswolf/luna-local-agent/main/assets/live-view.png" />
 
-[Live](reasoning#watching-live-monitor) at 127.0.0.1:8792: the turn as it happens, newest on top, coloured by confidence.
+[Live](reasoning#watching-live-monitor) at 127.0.0.1:8792: the turn as it happens, newest on top, coloured by probability.
 
 <img width="1210" alt="The thought viewer: every turn down the left, the selected one in full on the right" src="https://raw.githubusercontent.com/fswolf/luna-local-agent/main/assets/thought-viewer.png" />
 
 [Thoughts](reasoning) at 127.0.0.1:8792/thoughts/: every turn kept, searchable, filterable by flags.
 
-<img width="900" alt="The memory page, Long-term facts tab: the facts she keeps about you" src="https://raw.githubusercontent.com/fswolf/luna-local-agent/main/assets/memory-manager.png" />
+<img width="900" alt="The memory page, Long-term facts tab: the stored facts about you" src="https://raw.githubusercontent.com/fswolf/luna-local-agent/main/assets/memory-manager.png" />
 
-[Memory](memory) at 127.0.0.1:8792/memory/: the facts she keeps about you, to edit, retire or delete.
+[Memory](memory) at 127.0.0.1:8792/memory/: the stored facts about you, to edit, retire or delete.
 
 <img width="1210" alt="The settings page: presets at the top, then each setting with a switch, slider or box" src="https://raw.githubusercontent.com/fswolf/luna-local-agent/main/assets/settings-page.png" />
 
@@ -87,67 +87,67 @@ Everything the README only touches on, one subject per page.
 
 ---
 
-## Everything she does
+## Everything it does
 
 - Local speech recognition with Silero voice detection
 - Local language model with tool calling
 - Local text-to-speech via a shared Kokoro server, or ElevenLabs voices if you'd rather ([install](install#or-elevenlabs))
-- Streaming replies: she talks while she's still thinking
-- Barge-in: interrupt her mid-sentence
-- Optional: with an omni model on llama.cpp, she hears the recording as well as the words, so tone comes through ([controls](controls#hearing-how-you-said-it-optional))
+- Streaming replies: speech starts while the rest is still being generated
+- Barge-in: interrupt the speech mid-sentence
+- Optional: with an omni model on llama.cpp, the model gets the recording as well as the words, so tone comes through ([controls](controls#hearing-how-you-said-it-optional))
 - Optional wake word, so open mode needs no keypress
-- Optional vision: she can read what's on your screen, and see through your webcam when you switch it on
-- [Presence](vision#presence-noticing-youre-there): she notices you at the desk, says hi when you come back, looks at you, and goes quiet in an empty room
-- [People in the house](people): she knows who's talking by voice or face, and keeps each person's memories separate
-- [Relay stations](stations): talk to her from another room through an old phone or tablet, no extra hardware, or a [Stack-chan](stack-chan) robot
+- Optional vision: the model can read what's on your screen, and take webcam pictures when you switch it on
+- [Presence](vision#presence-detecting-youre-there): detects you at the desk, greets you when you come back, points the avatar's gaze at you, and goes quiet in an empty room
+- [People in the house](people): identifies who's talking by voice or face, and keeps each person's memories separate
+- [Relay stations](stations): talk from another room through an old phone or tablet, no extra hardware, or a [Stack-chan](stack-chan) robot
 - Three push-to-talk modes, including hands free
 - Configurable AI personality, and moods that shift with the clock and the session
 - Long-term memory the model writes, corrects and forgets
-- A short [profile](memory#profiles) of you, and of each person she knows, always in her prompt
-- [Conclusions](memory#conclusions) she draws from reading back your conversations while idle, each marked said or inferred, with the exchanges behind it
+- A short [profile](memory#profiles) of you, and of each known person, always in the prompt
+- [Conclusions](memory#conclusions) drawn from reading back your conversations during idle time, each marked said or inferred, with the exchanges behind it
 - Permanent SQLite fact store that retires what stops being true, with a browser editor
 - Reminders in plain language, with repeats, retry and DST-safe schedules
 - Your calendars (Google Calendar, CalDAV, calcurse, any iCal feed): read, and written to once connected
 - Alarms that ring, nag and snooze until you're actually up
-- [Notices things on her own](offers), like a disk filling up or a birthday coming, and offers to help: only acts if you say yes
+- [Offers from watchers](offers), like a disk filling up or a birthday coming: acts only if you say yes
 - Writes and edits your files, with every change approved on screen first
 - Runs shell commands and opens apps, each one approved first
 - Read, write and execute permissions you set from the tools pane: allow, ask or off
 - A tools pane showing what each schema costs, and switches to turn them off; a fresh install starts with the far-reaching ones off
 - Web search the model reaches for on its own
-- [Asks a bigger model](ask), Claude, Grok or ChatGPT, when you tell her to ("ask your big brother..."), and tells you the answer in her own words
-- Scheduled jobs she runs on her own, approved once, with writes fenced to folders you pick
+- [Asks a bigger model](ask), Claude, Grok or ChatGPT, when you ask for it ("ask your big brother..."), and passes the answer on in the persona's words
+- Unattended scheduled jobs, approved once, with writes fenced to folders you pick
 - Remote access from Discord for the owner only, off until you switch it on, with approvals answered right in the chat
 - Plays Minecraft: joins your world, works towards a goal, asks when something's unclear
-- Plays a library of classic text adventures (Zork I to III, Starcross, Planetfall, The Hitchhiker's Guide, or any Z-machine game you drop in `games/`), on her own or with you calling the moves ([games](games#text-adventures))
+- Plays a library of classic text adventures (Zork I to III, Starcross, Planetfall, The Hitchhiker's Guide, or any Z-machine game you drop in `games/`), unattended or with you calling the moves ([games](games#text-adventures))
 - Plays mayor in Vibe City, building the town in your open game window while you watch
 - Plays chess against you on a board page, saying a sentence or two about each move
-- Lives in a REALITI city of AI agents, walking, talking and remembering
-- Plays Game Boy games you own through an emulator, seeing the screen; Pokemon Red and Blue and The Final Fantasy Legend also come to her as text ([games](games#game-boy))
+- Plays a resident in a REALITI city of AI agents, walking, talking and keeping notes
+- Plays Game Boy games you own through an emulator, from screenshots; Pokemon Red and Blue and The Final Fantasy Legend are also read out as text ([games](games#game-boy))
 - Runs your [smart home](home) through a Home Assistant on your own network, locks and garage doors always asking first
 - Works your TVs through your own [Jellyfin](jellyfin) server: "play the next episode of Frieren on the Samsung TV", pause, seek, volume, subtitles
 - Looks things up in an [offline library](library) (Wikipedia and more, through Kiwix) when the internet is down or you'd rather keep it home
 - Searchable archive of every conversation, which pruning never deletes
-- Her reasoning kept per turn, with token confidence, review flags and a browser viewer
-- Adaptive thinking: when an answer comes out shaky, she asks herself again and goes with what most answers agree on
-- A grounding check: specifics she states with no tool, memory or message behind them get flagged, and said with a hedge
-- Lessons from her own mistakes, written while she's idle and followed from then on
+- Reasoning kept per turn, with token probabilities, review flags and a browser viewer
+- Adaptive thinking: when an answer comes out shaky, the question is asked again and the answer most replies agree on wins
+- A grounding check: specifics stated with no tool, memory or message behind them get flagged, and said with a hedge
+- Lessons from logged mistakes, written during idle time and added to later prompts
 - Notes on every conversation, and a greeting that picks up where you left off
 - Recipes: the steps of jobs that went right, saved and brought back when a similar job comes up
 - Ongoing projects that carry across sessions: what was tried, what was found, what's next
 - [Background work](projects#background-work): a project worked on while you're away, one small checked step at a time, each committed to git and undone if it breaks the check
-- A live situation block each turn: your focused window, music, machine load, what's running, what's in her hands
+- A live situation block each turn: your focused window, music, machine load, what's running, what the avatar is holding
 - Duplicate and contradicting facts merged or retired, never deleted
-- Says when she's unsure, measured from her own token probabilities
-- Checks every script she writes for syntax errors, without running it
+- Hedges when token probabilities are low on a specific
+- Checks every written script for syntax errors, without running it
 - Researches properly: reads the top pages in one go and keeps the parts that answer the question
-- Follow-through: when she says she'll check something and stops, she's made to actually do it; when she says it's done or works and her tools say otherwise, she's sent back to do it or own up
-- An animated portrait that looks at your terminal and visibly thinks
+- Follow-through: when a reply says it will check something and stops, the model is sent back to do it; when it says it's done or works and the tool results say otherwise, it's sent back to do it or say so
+- An animated portrait that looks at your terminal and shows when the model is generating
 - Live on a [hologram fan](fans): streamed over WiFi to a Holoscope fan, or on any HDMI fan
 - Rotating debug log that records decisions, not just errors
 - Every setting on one page in your browser (or the terminal), with search and presets, most applied without a restart
 - An installer that picks the model for your graphics card, counting what else shares it, and a first start that asks your name
-- Her own manual: ask how to do something and she looks it up and gives the exact command
+- Built-in manual: ask how to do something and the model looks it up and gives the exact command
 - Diagnostics for the things that fail quietly: tool selection, prompt size, scrolling
 - Themeable full-screen terminal interface
 - Cross-platform architecture
