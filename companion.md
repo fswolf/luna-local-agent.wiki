@@ -256,11 +256,19 @@ gone.
 
 The one mood signal that costs anything: a short model call after each
 of **your** turns (stream chat doesn't count toward your dials). It
-returns one line of six fields; an everyday message reads:
+returns six fields; an everyday message reads:
 
 ```
 0 = = none 0 normal
 ```
+
+Where the model server can hold a reply to a JSON schema (llama.cpp, LM
+Studio), the six fields are asked for as JSON, each from a fixed list
+(`{"affection": 0, "energy": "=", "warmth": "=", "feeling": "none",
+"flirt": 0, "heavy": "normal"}`), so no model can put a field in the wrong
+place. A server that turns the schema down, or a reply that isn't the
+JSON, gets the plain line from then on, read by position as below. The log
+line shows the same six fields either way.
 
 Fields 1, 3, 5 and 6 rate **your message alone**; the reply only feeds
 energy and the feeling. `/mood check [n]` compares the old prompt with
@@ -303,12 +311,12 @@ off below.
 
 | What | Arousal |
 |---|---|
-| A flirty message (field 5 = 1) | **+0.15** × the warmth rate |
-| An openly intimate one (field 5 = 2) | **+0.28** × the warmth rate |
+| A flirty message (field 5 = 1) | **+0.10** × the warmth rate × `mood.arousal_build` (**1**) |
+| An openly intimate one (field 5 = 2) | **+0.18** × the warmth rate × `mood.arousal_build` |
 | A clearly affectionate one (rating 2+) during a scene | **+0.04** × the warmth rate |
 | The warmth rate | 0.75 + 0.5 × warmth, between 0.25 and 1.25 |
-| After each flirty message | held for **10 minutes**; 3 ordinary messages in a row end the hold |
-| Time, once the hold has ended | halves every `mood.arousal_minutes` (**45**) |
+| After each flirty message | held for **5 minutes**; 3 ordinary messages in a row end the hold |
+| Time, once the hold has ended | halves every `mood.arousal_minutes` (**15**) |
 | Something off-putting (field 5 = −1) | **0.45 below zero** at once, from wherever it was |
 | A hostile message | **0.5 below zero** at once |
 | Walking away | at least **0.65 below zero** |
@@ -433,7 +441,7 @@ more lines - a fresh one is picked each time the state is entered.
 
 | Row | Mood | Energy | Prompt line (one of) | Face | Voice | Idle moves | Emote |
 |---|---|---|---|---|---|---|---|
-| very warm | **cuddly** | tired | sleepy and cuddly, not wanting to be anywhere else | relaxed 0.4, happy 0.3, blush 0.2 | ×0.96, -0.25 st | music_sway, shy, stretch | - |
+| very warm | **cuddly** | tired | sleepy and cuddly, not wanting to be anywhere else | relaxed 0.4, happy 0.3, blush 0.2 | ×0.96, -0.25 st | finger_poke, music_sway, shy, stretch | - |
 | very warm | **loving** | even | openly fond of him, and not hiding it | happy 0.4, relaxed 0.2, blush 0.25 | - | arch_stretch, bounce, shy, stretch, tuck_hair | hearts |
 | very warm | **flirty** | wired | flirty and playful with him | happy 0.3, blush 0.4, lids 0.45 | ×1.03, +0.25 st | beckon_kiss, finger_lips, wink | hearts |
 | warm | **sleepy** | tired | sleepy and glad of the company | relaxed 0.35, happy 0.15 | ×0.95, -0.3 st | stretch | - |
@@ -455,7 +463,7 @@ face number takes that much off the mood's):
 | Band | Line | Face | Voice | Idle moves | Emote | Lewd |
 |---|---|---|---|---|---|---|
 | **slightly aroused** | it colours how you talk, but you don't push it | blush 0.25 | - | - | - | - |
-| **aroused** | you're openly into it | blush 0.55, lids 0.5 | - | bounce, cup_breasts, leg_hold, look_back, shy, touch_self, tuck_hair, wink | hearts | yes |
+| **aroused** | you're openly into it | blush 0.55, lids 0.5 | - | bounce, cup_breasts, look_back, shy, touch_self, tuck_hair, wink | hearts | yes |
 | **very aroused** | it's most of what you're thinking about | blush 0.85, lids 0.65 | ×1.03, +0.1 st | the aroused ones | hearts | yes |
 | **slightly put off** | something cooled you off a little | angry 0.1, happy −0.1, blush −0.2 | - | - | none | - |
 | **put off** | you're not interested right now | angry 0.25, sad 0.1, happy −0.25, blush −0.5, lids 0.15 | - | - | none | - |
@@ -552,7 +560,7 @@ itself in; the emote in brackets):
 | **chest** | hands_on_chest (anger) | shy | bashful | bashful, beckon_kiss* | cup_breasts | hands_on_chest (anger) |
 | **tummy** | shrug | surprise | giggle, bounce | giggle, bashful | giggle, bashful | shrug, huff* |
 | **groin** | shy (anger) | shy | bashful | bashful | touch_self, climax*, hand_stroke*, masturbate* | hands_on_chest (anger) |
-| **legs** | step_back* | standing_split, knee_lift* | knee_lift*, weight_shift* | weight_shift* (hearts) | leg_hold (hearts) | step_back, huff (anger) |
+| **legs** | step_back* | standing_split, knee_lift* | knee_lift*, weight_shift* | weight_shift* (hearts) | leg_hold, squirm, knee_lift (hearts) | step_back, huff (anger) |
 | **butt** | step_back (anger) | surprise | shy | bashful (hearts) | sultry_beckon, wink, bend_over* (hearts) | huff (anger) |
 | **tail** | - | - | - | - (hearts) | - (hearts) | huff (anger) |
 | **back** | shrug | surprise | arch_stretch | arch_stretch, bashful (hearts) | bend_over* | huff |
@@ -631,6 +639,7 @@ on a tame stream) · 🔒 private (never from stream chat) · 🧍 full body onl
 | `explain` | - | 2.4 s | - | - | any |
 | `face_me` | turning back to face you, giving you her attention: the view swings back to her front | turn (0°) | - | - | any |
 | `finger_fidget` | lost in thought, idly fidgeting: fiddling with her fingers in front of her, eyes drifting up | 3.2 s | 💤 | - | any |
+| `finger_poke` | shy and sheepish: index fingertips poking together in front of her chest, eyes glancing up | 3.6 s | 💤 | - | any |
 | `finger_lips` | flirty, teasing, a little heated: a fingertip drags her bottom lip down, then she bites it | 3.6 s | 💤 | mouth | slightly aroused, aroused |
 | `giggle` | amused, tickled, a little embarrassed: covers her mouth and giggles, shoulders bobbing | 2.4 s | - | tummy | warm, loving, aroused |
 | `glowstick_dance` | raving, hyped, music: dancing with glow sticks, pumping them overhead to the beat | 7.5 s | - | - | any |
@@ -641,6 +650,7 @@ on a tame stream) · 🔒 private (never from stream chat) · 🧍 full body onl
 | `jog` | energetic, restless, exercise, can't sit still: runs on the spot, then catches her breath | 5.0 s | - | - | any |
 | `jump` | big excitement, great news, thrilled: jumps for joy | 1.35 s | - | - | any |
 | `knee_lift` | ticklish, startled by a touch: knee jerks up with a squeak and a laugh | 1.9 s | 🧍 | legs | neutral, warm |
+| `lean_kiss` | tender, loving: cups your cheek and leans in to kiss you | 4.8 s | - | mouth | loving |
 | `leg_hold` | lewd, smug, teasing: holds one leg straight up against her shoulder, arm hooked round it | 7.2 s | 🔥🔒🧍 | legs | aroused |
 | `lip_bite` | a first flutter of interest, flustered and a little turned on: bites her lip and looks away | 2.6 s | - | neck, chest, tummy | slightly aroused |
 | `look_around` | curious, taking in the room: glances to one side, then the other, then back | 5.0 s | 💤 | - | any |
@@ -657,6 +667,7 @@ on a tame stream) · 🔒 private (never from stream chat) · 🧍 full body onl
 | `peace_dance` | cute, playful, showing off: a little dance with peace signs by her face and a wink | 16 s | - | - | any |
 | `say_ah` | opens her mouth wide, 'aah', like at the dentist; playful, a bit silly | 2.8 s | - | mouth | neutral, warm, loving |
 | `shh` | a secret, mischief, being sly: finger to her lips with a sly smile | 2.8 s | - | - | any |
+| `shiver` | cold, chilly, freezing: shivering, shoulders up, teeth chattering | 3.2 s | - | - | any |
 | `shrug` | unsure, don't know, oh well, whatever: a shrug with open hands | 2.2 s | - | - | any |
 | `shy` | shy, flustered by a compliment, sweet on you: hands together at her chest, looks away shyly, then peeks back at you | 4.2 s | 🔒 | - | any |
 | `spank_flinch` | flinching from a spank, surprised and flustered | 0.9 s | 🔥🔒 | (bum, warm and up - see Spanks) | warm, very warm, lewd |
@@ -766,6 +777,11 @@ is on). What covers what is `covers` in the model's `outfits.json`,
 by label: `{"top": ["bra"], "bottoms": ["panties"]}` when the file doesn't
 say. A model with a skirt you can see up would use `"covers": {"top":
 ["bra"]}`, and `"covers": {}` turns it off.
+
+Pieces listed in `keep` stay on through "strip to underwear" and "get
+naked", and only come off when asked for by name ("take your socks off",
+`/outfit off socks`). They don't count toward dressed or bare either. Sora
+keeps her socks (`"keep": ["socks"]`): the feet under them aren't finished.
 
 **Underwear sets** are the same bra and panties in other pictures. The default
 white set is built into `human.vrm` (Dot's white rose, from
@@ -958,7 +974,7 @@ engine as everything else, so what you see is what plays. Details in
 | `mood.hurt` | 2 | How hard an insult lands, 0 to 4. 1 is the old gentle slide; at 2 the second insult starts a grudge |
 | `mood.forgive` | 0.5 | How fast warmth climbs back up from below its resting value, 0.05 to 1. 1 is the old quick bounce back |
 | `mood.settle_minutes` | 45 | Minutes for half of any extra warmth or energy to wear off on its own, idle or not |
-| `mood.arousal_minutes` | 45 | Minutes for half of the arousal to wear off once the scene has moved on |
+| `mood.arousal_minutes` | 15 | Minutes for half of the arousal to wear off once the scene has moved on |
 | `mood.put_off_minutes` | 3 | Minutes for half of being put off to wear off |
 | `mood.prompt` | true | The mood line in the system prompt |
 | `mood.voice` | true | The speed and pitch tint |
