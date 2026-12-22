@@ -5,9 +5,9 @@ prompt, a voice tint and the portrait's face. The first is the
 **emotion**; the second, separate from it, is **arousal**:
 
 ```
-Right now you feel sleepy and glad of the company. Let that colour how
+Right now you feel sleepy and comfortable. Let that colour how
 you sound - length, warmth, how playful you are - and nothing else.
-You're slightly aroused: it colours how you talk, but you don't push it.
+You're slightly aroused: a little turned on.
 ```
 
 The emotion is two dials, `energy` and `warmth`, each −1 to +1. Energy
@@ -15,7 +15,7 @@ has three bands and warmth four, giving twelve states:
 
 |                | tired | even | wired |
 |----------------|-------|------|-------|
-| **very warm**  | cuddly | loving | flirty |
+| **very warm**  | snug | affectionate | playful |
 | **warm**       | sleepy | happy | excited |
 | **neutral**    | tired | calm | focused |
 | **cool**       | sad | annoyed | mad |
@@ -155,17 +155,23 @@ dry, steady assistant sets `intensity` low and turns `face` and
 
 ## Arousal
 
-Arousal is a separate value, not a row of the grid. After each turn the
-exchange reading scores the user's message for field 5: `0` ordinary,
-`1` flirting or suggestive, `2` openly intimate or sexual, `-1` something
-off-putting (gross, creepy or jarring).
+Arousal is a separate value, not a row of the grid, and the only place
+anything sexual comes from: the grid's moods, the very warm row included,
+are about warmth and energy alone. After each turn the exchange reading
+scores how sexual the user's message is, field 5: `0` for anything that
+isn't, affection included (hugs, cuddles, a kiss, compliments, cozy
+roleplay), `1` flirting with a sexual edge, `2` openly sexual, `done` a
+sexual moment just finished, `-1` something off-putting (gross, creepy or
+jarring). Until 2026-12-18 field 5 asked how "flirtatious or intimate" a
+message was, and hugs and cuddles scored as high as sex: a quarter of all
+exchanges came back `2`.
 
 **Going up.** A `1` adds 0.10 and a `2` adds 0.18, multiplied by
 `arousal_build` (1) and by a warmth rate: 1.25 at full warmth, about 1 at the resting warmth, 0.25
 at the bottom. There is no warmth gate, so it can start from the first
 suggestive line. A clearly affectionate message adds 0.04 more, but only
 during a scene; compliments alone don't raise it. From zero at resting
-warmth, two openly intimate messages reach *aroused*.
+warmth, two openly sexual messages reach *aroused*.
 
 **Holding.** Each flirty message holds the value for 5 minutes. Three
 ordinary messages in a row end the hold. While it holds, nothing takes
@@ -173,6 +179,10 @@ the value down.
 
 **Going down.** Once the hold has ended, the value halves every
 `mood.arousal_minutes` (15). There is no per-turn fade.
+
+**A finish.** A `done` (someone came, or it's clearly over) keeps a
+quarter of the value, ends the hold at once, and takes 0.15 off energy:
+an afterglow that usually lands on snug or sleepy.
 
 **Put off.** A `-1` message sets the value to 0.45 below zero (or 0.45
 further below, if it was already negative), from wherever it was:
@@ -188,8 +198,8 @@ again.
 
 | Band | Line |
 |---|---|
-| aroused (any) | "You're *word*: *line*. Let that colour what you're in the mood for. Don't announce it unasked. Practical requests still get done." |
-| neither, after flirting in the last 30 minutes | "You're not aroused right now. Flirting can get you there; pushed straight into sex, you'd slow it down your own way. No lecture." |
+| aroused (any) | "You're *word*: *line*. Let that colour how you sound. Don't announce it unasked. Practical requests still get done." |
+| neither, after flirting in the last 30 minutes | "You're not aroused right now. Pushed straight into sex, you'd slow it down your own way. No lecture." |
 | neither, otherwise | no line: nothing about arousal in a conversation that has none |
 | put off (any) | "You're *word*: *line*. Pushed for sex or intimate roleplay now, you're not interested: say so your own way. No lecture." |
 
@@ -272,11 +282,11 @@ back. `/mood` says when it's happening.
 "arousal": {
   "edges": [0.10, 0.35, 0.65],
   "aroused": [
-    { "word": "slightly aroused", "lines": ["it colours how you talk, but you don't push it"],
+    { "word": "slightly aroused", "lines": ["a little turned on"],
       "face": { "blush": 0.25 } },
-    { "word": "aroused", "lines": ["you're openly into it"],
+    { "word": "aroused", "lines": ["turned on"],
       "face": { "blush": 0.55, "lids": 0.5 }, "emote": "hearts", "lewd": true },
-    { "word": "very aroused", "lines": ["it's most of what you're thinking about"],
+    { "word": "very aroused", "lines": ["really turned on"],
       "face": { "blush": 0.85, "lids": 0.65 }, "voice": { "speed": 1.03, "pitch": 0.1 }, "emote": "hearts", "lewd": true }
   ],
   "put_off": [
@@ -322,7 +332,7 @@ and the next turn picks it up; a typo keeps the last good version and
 "grid": [["sad", "annoyed", "mad"], ...],
 "states": {
   "sleepy": {
-    "lines": ["sleepy and glad of the company", "..."],
+    "lines": ["sleepy and comfortable", "..."],
     "face":  { "relaxed": 0.35, "happy": 0.15 },
     "voice": { "speed": 0.95, "pitch": -0.3 },
     "private": false
@@ -334,10 +344,18 @@ and the next turn picks it up; a typo keeps the last good version and
   The grid needs one more row than warmth has edges and one more mood
   per row than energy has edges, so adding a mood means adding an edge.
 - **lines** are what the prompt gets, rotated so the same
-  sentence doesn't come twice running.
+  sentence doesn't come twice running. Write them as a state, not as
+  feelings about the user: "warm and affectionate", not "openly fond of
+  him". A line that says how she feels about the user hands the model a
+  conclusion to act out, where a state leaves it to the conversation.
+  Plain everyday words work best: clinical ones get reported back as a
+  status, coy ones make it coy, and physical details get copied into
+  her replies as actions. The grudge row is the exception: its lines say
+  what happened ("he hasn't made it right"), which is what the grudge
+  rules need.
 - **face** is what the portrait shows: `happy`, `relaxed`, `sad`,
   `angry`, `surprised`, `blush`, each 0-1, and `lids`: the half-lidded
-  look (0.45 for flirty), capped at 0.7 so the eyes never just shut. In
+  look (0.5 from aroused up), capped at 0.7 so the eyes never just shut. In
   a mood it comes in moments: the eyes stay mostly open and every 8-20
   seconds there's a glance with them lowered for a few seconds, since
   held all the time it reads as sleepy. In a feeling (playful) it holds
@@ -352,7 +370,7 @@ and the next turn picks it up; a typo keeps the last good version and
   Details tab), so everything about a gesture is sorted in one place; a
   list here is added to theirs. See `idle` in [Gestures](gestures).
 - **emote** pops up beside the avatar's head now and then in that mood (every
-  3-6 minutes): `"hearts"` for loving and flirty, `"anger"` for annoyed
+  3-6 minutes): `"hearts"` from aroused up, `"anger"` for annoyed
   and mad. See Emotes.
 - **private** keeps a mood out of stream chat and Discord turns: there
   the prompt gets the nearest mood in the same row that isn't private.
@@ -411,11 +429,12 @@ The same line ends with one more word: how heavy your message was.
 It's read by meaning, not a word list, and the heaviest thing in the
 message counts, even when it's said in passing at the end. `heavy`
 counts at once; `rough` needs two in a row; two normal messages step it
-down a level, and six quiet hours clear it.
+down a level, and two quiet hours clear it.
 
 While it lasts, the prompt gets one more line next to the mood
 line, about being present: listen more than fix, no advice or lectures
-unless asked, follow your lead, it's fine to just keep you company. No
+unless asked, don't push advice or cheer, follow your lead in the conversation, it's fine
+to just keep you company, and reminders and tasks go ahead as usual. No
 helplines, no canned safety text, no checklist of questions.
 
 **Nothing else changes.** The dials, arousal, the grudge and
@@ -424,6 +443,10 @@ going on, and the model takes it from there. Only your own messages count, not a
 guest's, it never shows while a guest is talking, and stream chat never
 sees it. A touch on the portrait doesn't count as a message. `/mood`
 shows it and `/mood reset` clears it.
+
+Tasks the agent set itself still get done. While it lasts, a task's turn
+says to do the job first and keep what's said about it short and gentle, so
+"don't push anything" isn't read as "leave the job".
 
 Both lines and the switch can be changed in `agent/moods.json`
 (`{user}`, `{them}` and `{their}` are filled in):
@@ -484,7 +507,7 @@ Little pictures that pop up beside the avatar's head, the anime way, all kept
 rare on purpose so they still mean something:
 
 - **hearts** when a compliment really lands, on a touched feeling, and now
-  and then in the loving or flirty moods
+  and then while she's aroused
 - **sweat** (the big sweat drop) on an embarrassed feeling
 - **anger** (the popping vein mark) on an annoyed feeling, now and then
   in the annoyed or mad moods, and while the agent has walked away
@@ -494,7 +517,7 @@ rare on purpose so they still mean something:
 ```json
 "compliment": { "rating": 3, "emote": "hearts" },
 "feelings": { "touched": { ..., "emote": "hearts" } },
-"states":   { "loving":  { ..., "emote": "hearts" } }
+"states":   { "mad":  { ..., "emote": "anger" } }
 ```
 
 - **compliment**: an exchange that reads as warm at `rating` or more

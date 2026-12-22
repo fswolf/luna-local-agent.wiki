@@ -104,8 +104,12 @@ system:
    Qwen's own release, which turns down some requests; `--standard`
    picks it without asking. The download sizes are the same as above,
    give or take a few hundred MB.
-7. **Extras, pick any:** wake word, MCP, portrait tools, Live2D runtime,
-   embedding model, the pomf chat plugin.
+7. **Extras, pick any**, from one checklist: wake word, MCP, portrait
+   tools, Live2D runtime, pomf.tv chat, PDFs, toys, webcam, voices,
+   stations and more. Each line says what it adds and what leaving it out
+   means. Type the numbers to tick or untick (like `2 5`), then Enter.
+   MCP and portrait tools start ticked; running the installer again starts
+   from what you picked last time.
 8. **Launchers.** A `luna` command and an app-launcher entry on Linux,
    `Luna.command` on macOS, `luna.cmd` and a Start menu shortcut on
    Windows.
@@ -128,6 +132,12 @@ to call you, your pronouns, and what you mostly want Luna for
 passes on one, `/skip` on all of it. Your name and pronouns go into
 `agent/agent.json`'s `user` block, where you can change them later, and
 it doesn't ask again.
+
+In the desktop app and with `--web`, the setup window asks these instead,
+on an **About you** page after the server connections: what to call you,
+nicknames (optional), pronouns, and the preset. **Skip** leaves them for
+later. The chat doesn't ask again after that; everything else about the
+agent is in the settings, under Personality.
 
 **The Luna app (no installer to run):** `app/luna.sh` (Linux and macOS),
 `app/Luna.command` (double-click on a Mac: right-click > Open the first

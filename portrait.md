@@ -108,6 +108,45 @@ window, candles) become its key and rim light. It costs nothing while it runs.
 previews it, and `?matchlight=0` on the address turns it off for that page. The
 gradient, see-through and the fans keep the default light.
 
+### The 3D room
+
+`/settings`, Portrait, **scene**: `2d` (the default) puts a 3D (VRM) avatar in front
+of the background above; `3d` stands it in a furnished bedroom instead, always at full
+body, and the frame, background and room-light settings rest until it's back on 2d. It switches an open portrait straight
+away (the room takes a second or two to load the first time). Live2D models and
+line faces are always 2d, and the OBS page, the hologram and the fans show the
+avatar alone.
+
+The room is `portrait/room/room.glb`, made in Blender from `portrait/room/room.blend`.
+The avatar stands on its `spot_stand` node. When the camera is outside the room (full
+body from far back, or turned to look at her from behind), the wall in the way is left
+out, like a cutaway.
+
+**Looking around.** Drag (mouse or finger) to turn the view a little either way and up or
+down; the wheel or a two-finger pinch comes closer, up to about a bust shot of her face. A
+double-click or double-tap goes back to the usual view, and so does a minute of leaving it
+alone. A quick click or tap on her is still a touch; a drag never is. It works the same in
+the Android app's portrait, with nothing to update in the app.
+
+Two things in the room change on their own:
+
+- **the window** shows a picture from `portrait/room/textures/window/` by the date and
+  the time of day, named like the seasonal backgrounds (`spring_day.png`,
+  `winter_night.png`, `autumn_*` counts as fall). With none that fits it keeps the
+  night view baked into the room. `&bgdate=2026-07-01T14:00` previews a date.
+- **the picture on the wall** is one from `portrait/room/img/`, stretched to the
+  frame. With more than one it moves to the next every 15 minutes.
+- **decorations** for the holidays, from `portrait/room/seasonal/`: `christmas.glb`
+  (Dec 15-26), `halloween.glb` (Oct 24-31), `valentines.glb` (Feb 13-14) and
+  `newyear.glb` (Dec 31-Jan 1), on the same days as the seasonal backgrounds. A
+  `winter.glb`, `fall.glb` and so on would show for the whole season. On other days
+  the room is plain. `&bgdate=2026-10-31` previews them.
+
+To change the room itself, open `room.blend`. Its `apply_textures` script (in
+Blender's Text Editor) links the textures in `portrait/room/textures/` and exports
+`room.glb` again, along with each set in its `Decor` collection to `seasonal/<name>.glb`; `TEXTURES.md` there lists what each texture is for. `?scene=3d` or
+`?scene=2d` on the portrait's address overrides the setting for that page.
+
 ## Touch
 
 Click a part of the avatar and it reacts (3D models). The cursor turns into a
@@ -155,7 +194,7 @@ and offered moves. After changing touches or gestures, refresh it with
   the put off ones ([Moods](moods#arousal)). Each also answers for
   the stronger bands on its side, so an `aroused` reaction covers very
   aroused too. While arousal is in those bands they come first.
-- A zone can also name one of the moods (`"flirty": {...}`, `"mad"`),
+- A zone can also name one of the moods (`"playful": {...}`, `"mad"`),
   and that wins over its band.
 - The order a touch looks in is the mood's tags, most specific first:
   arousal (very aroused, aroused, slightly aroused), the mood by name,
