@@ -1,5 +1,7 @@
 **[Luna](Home)**
 
+**Getting started**
+
 - [Install](install)
 - [Platforms: Linux, macOS, Windows](platforms)
 - [Models](models)
@@ -7,50 +9,74 @@
 - [What it runs on](parts)
 - [Configuration](configuration)
 - [Controls and voice](controls)
+
+**The harness**
+
+- [Memory](memory)
+- [Knowledge](knowledge)
+- [Reasoning](reasoning)
+- [Confidence and second looks](thinking)
+- [Alternative replies](branching)
+- [Learning from past turns](learning)
+- [Skills (recipes)](skills)
+- [Patches (experimental)](patches)
+
+**Projects, coding and jobs**
+
+- [Projects](projects)
+- [Coding with Luna](coding)
+- [Scheduled jobs](jobs)
+- [Sysadmin](sysadmin)
+
+**Tools and research**
+
 - [Tool calling](tools)
 - [Files and commands](files)
 - [Web](web)
 - [Asking a bigger model](ask)
 - [Email](email)
 - [Vision](vision)
-- [People in the house](people)
-- [Relay stations](stations)
-- [Stack-chan](stack-chan)
+- [Offline library](library)
+
+**Your day**
+
 - [Scheduling: what to use when](scheduling)
 - [Reminders, alarms and timers](reminders)
 - [Calendar](calendar)
 - [Weather](weather)
 - [Lists](lists)
 - [Offers](offers)
-- [Knowledge](knowledge)
-- [Memory](memory)
-- [Reasoning](reasoning)
-- [Confidence and second looks](thinking)
-- [Alternative replies](branching)
-- [Learning from past turns](learning)
-- [Skills (recipes)](skills)
-- [Projects](projects)
-- [Coding with Luna](coding)
-- [Scheduled jobs](jobs)
-- [Patches (experimental)](patches)
+
+**Your house and devices**
+
+- [People in the house](people)
+- [Home automation](home)
+- [Home and devices](devices)
+- [Jellyfin (TV remote)](jellyfin)
+- [Meshtastic (mesh radio)](mesh)
+- [Book reader](reader)
+
+**From elsewhere**
+
+- [Relay stations](stations)
+- [Stack-chan](stack-chan)
+- [Stream chat](chat)
+
+**Companion and portrait**
+
 - [The companion](companion)
 - [Moods](moods)
 - [Portrait](portrait)
+- [Gestures](gestures)
 - [Cards](cards)
+- [Textures](textures)
 - [Hologram fans](fans)
 - [Music](music)
-- [Gestures](gestures)
-- [Textures](textures)
-- [Home automation](home)
-- [Jellyfin (TV remote)](jellyfin)
-- [Meshtastic (mesh radio)](mesh)
-- [Offline library](library)
-- [Book reader](reader)
-- [Sysadmin](sysadmin)
-- [Plugins](plugins)
-- [Stream chat](chat)
 - [Games](games)
-- [Home and devices](devices)
+
+**Extending it**
+
+- [Plugins](plugins)
 - [Development](development)
 - [Terminology](terminology)
 
