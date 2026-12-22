@@ -19,7 +19,9 @@
 - [Alternative replies](branching)
 - [Learning from past turns](learning)
 - [Skills (recipes)](skills)
+- [Training walkthrough](training)
 - [Patches (experimental)](patches)
+- [Training on a corpus (experimental)](corpus)
 - [The eval set](eval)
 
 **Projects, coding and jobs**

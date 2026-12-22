@@ -121,7 +121,7 @@ credential; that stays in `config.json` with the rest of the behaviour.
 | [Games](games) | Minecraft, the text adventures (`/adventure`), Vibe City, REALITI, chess, Game Boy: unattended play, notes, watching a game |
 | [Home and devices](devices) | Home Assistant |
 | [Toys (18+)](toys) | Lovense, Buttplug.io through Intiface Central |
-| [Asking a bigger model](ask) | Claude, Grok and ChatGPT: the agent asks one a question when you tell it to, or unprompted when stuck if you switch that on |
+| [Asking a bigger model](ask) | Claude, Grok, ChatGPT and DeepSeek: the agent asks one a question when you tell it to, or unprompted when stuck if you switch that on |
 | [Offline library](library) | Kiwix: Wikipedia and other reference books on your own disks, searched and read with no internet |
 | [Book reader](reader) | your EPUB books read aloud, at the PC or on a phone station, with a bookmark per book |
 | [Cron and Discord](#sysadmin-cron-and-discord) | scheduled jobs, and the same Luna from your phone (below) |

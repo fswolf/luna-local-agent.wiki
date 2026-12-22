@@ -27,7 +27,9 @@ Everything the README only touches on, one subject per page, grouped the way the
 - [Alternative replies](branching): branching a reply from a low-probability word, and the self-copy flag
 - [Learning from past turns](learning): lessons, episodes, fact cleanup, calibration
 - [Skills (recipes)](skills): saved steps of jobs that worked, and a walkthrough turning a script of yours into "check vm health"
+- [Training walkthrough](training): step by step, in plain words: patches, styles and corpora, where to run them, what to type, how to tell it worked
 - [Patches](patches) (experimental): collecting examples, training a patch (LoRA) for the chat model, on the model server too, loading it, changing models
+- [Training on a corpus](corpus) (experimental): keep training the model on any text you choose (code, docs, books), as an adapter, merged into a new model, or every weight
 - [The eval set](eval): your own history as a test: score a model, a patch or a setting on real moments, and compare runs item by item
 
 ### Projects, coding and jobs
@@ -42,7 +44,7 @@ Everything the README only touches on, one subject per page, grouped the way the
 - [Tool calling](tools): every tool, the built-in manual, turning them off, MCP servers
 - [Files and commands](files): reading, writing with approval, allow-all, run_command
 - [Web](web): search, research, reading pages
-- [Asking a bigger model](ask): one question to Claude, Grok or ChatGPT when you ask for it
+- [Asking a bigger model](ask): one question to Claude, Grok, ChatGPT or DeepSeek when you ask for it
 - [Email](email): checking, reading and searching your inbox, sending with your OK
 - [Vision](vision): looking at your screen, the webcam, noticing you're there
 - [Offline library](library): Wikipedia and other reference books on your own disks through Kiwix, no internet needed
@@ -166,7 +168,7 @@ Everything the README only touches on, one subject per page, grouped the way the
 - A tools pane showing what each schema costs, and switches to turn them off; a fresh install starts with the far-reaching ones off
 - Web search the model reaches for on its own
 - Researches properly: reads the top pages in one go and keeps the parts that answer the question
-- [Asks a bigger model](ask), Claude, Grok or ChatGPT, when you ask for it ("ask your big brother..."), and passes the answer on in the persona's words
+- [Asks a bigger model](ask), Claude, Grok, ChatGPT or DeepSeek, when you ask for it ("ask your big brother..."), and passes the answer on in the persona's words
 - Looks things up in an [offline library](library) (Wikipedia and more, through Kiwix) when the internet is down or you'd rather keep it home
 - Built-in manual: ask how to do something and the model looks it up and gives the exact command
 
