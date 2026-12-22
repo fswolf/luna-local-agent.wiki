@@ -74,6 +74,7 @@
 - [Hologram fans](fans)
 - [Music](music)
 - [Games](games)
+- [Toys (18+)](toys)
 
 **Extending it**
 
