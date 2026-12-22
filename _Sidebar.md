@@ -30,6 +30,7 @@
 - [Learning from past turns](learning)
 - [Skills (recipes)](skills)
 - [Projects](projects)
+- [Coding with Luna](coding)
 - [Scheduled jobs](jobs)
 - [Patches (experimental)](patches)
 - [The companion](companion)
