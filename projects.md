@@ -77,11 +77,13 @@ files.
 
 **The Projects page** (the menu's *Projects*, under the live monitor, or
 *Projects* in the terminal's pages pane) does all of this with buttons:
-start a project, edit it, add to its log, mark a note wrong, pause,
-finish, drop and restore, and for background work the folder, the check,
-how many steps, **Work on it** and **Stop**. It shows how the work is going
-as it happens: working on a step now, steps left, the last check passing
-or failing with its output, and the git branch.
+start a project, edit it, pause, finish, drop and restore, and for
+background work the folder, the check, how many steps, **Work on it** and
+**Stop**. It shows how the work is going as it happens: working on a step
+now, steps left, the last check passing or failing with its output, and
+the git branch. Its **Logs** tab has each project's history at full width
+([below](#what-each-step-changed)): add to its log and mark a note wrong
+there; pick the project from the list at the top of that tab.
 
 The memory page's **Projects** tab (`/memory/#projects`) does the
 same for the log, and a little more: each project's whole log, a note of
@@ -265,7 +267,16 @@ change clearly breaks.
 - **In background work**, when a step marks the project done and the
   check passes, the whole of the work since it started is reviewed against
   the goal. Problems found keep it active, go in its log, and become its
-  next step.
+  next step. When it says done again, the review is shown what it found
+  last time and what the model said about it since. Findings it only
+  repeats don't hold the work back a second time: it's marked done and a
+  note in its log says what the review still thinks, for you to check.
+
+A change too big for the review to read whole (`mind/review.py`,
+12000 characters) is cut between files, or between a big file's hunks,
+never mid-line, and the review is told which files it isn't shown and
+that they're complete: a diff cut mid-tag reads to a smaller model as a
+broken file.
 
 A turn with no checkpoint (no git) isn't reviewed: there's no diff to read.
 `self.work_review` false turns it off.
@@ -340,13 +351,31 @@ minutes), the worker (`mind/worker.py`) runs one step at a time:
    fine: tests, a build, `node --check game.js`, `python -m py_compile
    *.py`.
 4. **Passed:** the step is committed to git. **Failed, after passing
-   before:** the step is undone (`git reset --hard`, `git clean -fd`) and
-   the log says why, so the next step sees it. Already failing: the change
-   is kept to build on.
+   before:** the step's changes are set aside and the check runs again
+   without them. If it passes then, the step broke it and is undone, and
+   the log says why, so the next step sees it. If it still fails, the step
+   didn't break it (the last pass was stale: a page test that was skipped
+   then runs now, or something outside the folder changed), so its changes
+   are kept and the next step is shown the failure. Already failing: the
+   change is kept to build on. A step that changed no files is never undone.
+   A step that adds or changes tests (a `tests/` folder, `test_*.py`,
+   `*.test.js`, `tests/pages.json`...) and fails only on those is kept too:
+   the check runs once more with the tests as they were, and if those still
+   pass, the new test caught a real bug. The fix that came with it stays, the
+   failing test becomes the next step, and the log says so. Breaking a test
+   that was already there, or the check's own script, is still undone.
+   A stuck step is offered help from outside, both ways side by side and
+   neither ordered: look it up (`web_search`, then `read_page` on the best
+   result) or, when [asking](ask) is set up, ask a bigger model (up to
+   three questions a step). The log says which it was offered, and why the
+   ask wasn't there when it wasn't.
 5. **It stops** when the project is marked done with the check passing
    (done with the check failing is put back to active), after
    `self.work_stuck` (3) steps in a row that changed nothing or broke the
-   check, or when its steps run out. The reason shows on screen and in
+   check, or when its steps run out. If none of those stuck steps searched
+   or asked, help is there and it has steps left, it gets one more step first, told plainly that
+   it's the last before the work stops and to look for help before changing
+   more code. The reason shows on screen and in
    the hello when you're back.
 
 Typing or talking cuts the running step off; you come first. The work
@@ -409,10 +438,34 @@ folder it:
   a function that doesn't exist.
 
 It can't see what's drawn, so it won't notice a game that runs but
-looks wrong. It catches what crashes, which is what a blank page or a
-frozen game usually is. The step is told how to run it itself, and that
-it can't open a browser, so it doesn't claim it looked. It needs node
-(`sudo dnf install nodejs`).
+looks wrong. It catches what crashes, which is what a blank page usually
+is. It needs node (`sudo dnf install nodejs`).
+
+### Page tests
+
+What crashes isn't everything: a game whose loop never starts throws
+nothing and just sits there. With the **browser** extra installed
+([try_page](coding#trying-a-page-for-real)), a project can keep page
+tests in `tests/pages.json`, and they run in a real headless browser
+after the check command, whatever the check is:
+
+```json
+[
+  {"page": "game.html", "steps": ["hold ArrowRight 1000"], "expect": ["player.x > 60"]},
+  {"page": "index.html"}
+]
+```
+
+A page passes when nothing is thrown, no console error shows, every
+file it links loads, every step runs and every expect is true; a page
+with only `"page"` just has to load cleanly. A failure fails the check,
+with what went wrong; the last line sums it up (`page tests: 1 of 2
+failed: game.html (player.x > 60: NO)`), and that's the line the card
+and the work log show as the last check. Requests off the machine are blocked and listed,
+but don't fail it. A work step is told it can add tests here, and to use
+`try_page` itself; without the extra, the tests are skipped with a note
+saying how to add it, and the step is told it can't open a browser, so
+it doesn't claim it looked.
 
 ### The workspace
 
@@ -472,23 +525,41 @@ watch the first few steps.
 
 ### What each step changed
 
-Every background step is written down, and the project's card shows them
-on its **Changes** tab, newest first: one dot per step, green when it was
-committed, amber when it was kept with the check failing, red when it was
-undone. Each step shows what it says it did, its commit, `+added −removed
+Every background step is written down. The Projects page's **Logs** tab
+shows them, project by project: pick one from the list at the top (every
+project with a history, and **Asks**, below), and its history fills the page,
+newest first. `#logs/<n>` on the page's address goes straight there.
+
+Each step is a dot: green when it was committed, amber when it was kept with
+the check failing, red when it was undone, grey when it changed no files and
+only wrote notes. It shows what it says it did, its commit, `+added −removed
 in n files` with the files listed underneath, how many tool calls it made
 and how long it took, the check after it, and the review when a second look
 ran. A step that was undone still shows what it had changed before it was
-put back.
+put back. The notes the model wrote while the step ran (tried, found,
+decided) are with it, under **Written down during this step**; notes from a
+chat turn or your own stand on their own between the steps. **All**,
+**Steps**, **Notes**, **Asks** and **Problems** (undone, check failed, a
+review that found something, an error) narrow it down, and the search box
+looks through what the steps said, their files, checks, reviews, asks and
+notes. A note of your own goes in at the top, and **Wrong** on a note keeps
+it but never shows it on a turn again (**Right** puts it back).
+
+**Asks** has every question sent to a bigger model, from chat or from a
+work step, and every web lookup a work step made, newest first: who asked and
+why, the question and the answer, and the project it came from, which opens
+that project's log. A lookup keeps the search or the page, and only what the
+step went on to use: the lines of the result that turn up again in the code
+it wrote afterwards or in what it thought after reading it. An idea it took and rewrote in its own
+words can't be traced, so that one shows the search alone.
 
 Under each step, **How it was worked out** opens the step a round at a
 time: what the model was thinking (when it thinks), what it said, each tool
 it called with its arguments, and what came back, then the answer it ended
 on. A question it put to a bigger model (`/ask auto on`, see
 [Asking a bigger model](ask)) shows in the step too: why it asked, what
-it asked and the answer. A stuck step, the one after a step that got
-nowhere or with the check failing, is told to ask first. `/projects changes <n>` prints the same in the terminal; the card
-shows the latest 30, the terminal 100, and each project keeps its last 300.
+it asked and the answer, and so does a web lookup, with what it used. `/projects changes <n>` prints the same in the terminal; the
+Logs tab shows all a project keeps (its last 300 steps), the terminal 100.
 
 ### Sizing it to the model
 

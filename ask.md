@@ -39,12 +39,19 @@ is for when something needs explaining or reasoning through, or searching didn't
 - Every time, the whole of it shows in the chat (why, the question, the answer), and the
   reply says a question went out.
 
-**In a project's work steps.** A background step may ask too, the same way:
-once a step, inside `auto_daily`. A small model rarely asks on its own, so
-when the step before got nowhere or the check is failing, the step is told
-to ask first thing, with why it's stuck. That counts as having tried
-already. What it asked, why and the answer are kept with that step, on the
-project's Changes tab.
+**In a project's work steps.** A background step may ask too: up to three
+questions a step, a question and two follow-ups, and the follow-ups carry
+the earlier questions and answers so the bigger model sees one conversation.
+A step's conversation counts once toward `auto_daily`; every question counts
+toward `daily_cap`. Each answer comes back with a reminder to check it
+against the files before acting on it. Asking sits next to a web search as
+the two ways out when a step gets stuck (see
+[projects](projects#background-work)), offered equally and never ordered:
+whether to is the model's call. The work log says each time a stuck step was
+offered them, or why the ask wasn't there (plugin off, `/ask auto` off, no
+key, the daily limit used). What it asked, why and the answer are kept with that step, on the
+Projects page's Logs tab, which also lists every question asked, from chat
+or a work step, under **Asks**.
 
 `/ask auto off` puts it back to only when you ask.
 
@@ -120,7 +127,7 @@ never becomes a patch example, so a bigger model's words never end up in a patch
 | Setting | Default | |
 |---|---|---|
 | `provider` | `claude` | who "your big brother" is |
-| `models` | `{}` | per provider, for example `{"claude": "claude-sonnet-5-5"}` |
+| `models` | `{}` | per provider: a box for each on the settings page (blank uses the default below), or `{"claude": "claude-opus-5-5"}` in config.json |
 | `daily_cap` | `30` | questions a day, all providers together |
 | `auto` | `false` | allow unprompted questions when stuck (`/ask auto on`) |
 | `auto_daily` | `5` | unprompted questions allowed a day |

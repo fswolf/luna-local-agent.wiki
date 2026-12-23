@@ -55,7 +55,7 @@ value on the page; either saves it to `config.json` and applies at once:
 |-----|----------|----------------|
 | read | allow / ask / off | `list_files`, `search_files`, `read_file`. *ask* pops a window before anything is read |
 | write | ask / allow / off | `write_file`, `edit_file`. *allow* is the saved form of `A`: it lasts across restarts, and Luna's folder, `~/.config` and `~/.local` still ask |
-| execute | ask / off | `run_command`. There's no allow: every command asks (a project's background work in its own folder, and commands a project's [rules](projects#what-the-chat-may-do-without-asking) name, are the exceptions) |
+| execute | ask / off | `run_command`. There's no saved allow: every command asks, until you press A on one for [yes to all](#yes-to-all-commands) this session (a project's background work in its own folder, and commands a project's [rules](projects#what-the-chat-may-do-without-asking) name, are the other exceptions) |
 | home | ask / allow | Smart-home changes. *allow* still asks for locks, doors, alarms and valves |
 | email | allow / off | Reading your email (`email.enabled`). Needs a login in `~/.config/ai-voice/email.json` ([Email](email)) |
 | send email | ask / off | Sending as you (`email.send`). There's no allow: every message shows in full and asks |
@@ -72,7 +72,7 @@ the popup, and neither the model nor a reflexive `Y` gets past it:
   `~/.kube`, `~/.docker`, `~/.config/gh`, `~/.config/gcloud`,
   `~/.config/git`, `~/.claude`, `~/.codex`, `~/.cargo/credentials.toml`,
   `~/.vault-token`, and `~/.config/ai-voice` (Luna's own credentials)
-- keyrings, password stores and wallets
+- keyrings, password stores and wallets (Bitcoin, Electrum, Ethereum, Exodus, the Nano node)
 - browser, mail and chat app profiles (their cookies are logins),
   including the snap and Flatpak copies, `~/Library` on a Mac and
   `AppData` on Windows
@@ -99,7 +99,9 @@ as yours, like what you type: it doesn't make the turn ask. The popup says why.
 Allow-all, write *allow* and Discord's auto-approve step aside for the
 rest of that turn too, and so does auto-approve for commands. A
 scheduled job reading or writing inside its own `job_write_dirs` is
-left alone, since nobody is there to ask. The next turn starts clean.
+left alone, since nobody is there to ask, and so is a project's work step
+in its own folder (its reads there don't make a later search ask either,
+[web](web#your-files-and-the-web-in-one-turn)). The next turn starts clean.
 
 `edit_file` works by exact match: the model reads the file, quotes the
 passage to change, and it has to appear exactly once, the same
@@ -229,12 +231,49 @@ extension (`template: "invoice"`), or give its path.
 
 `run_command` gives the model a shell, and **every command asks first**. The
 popup shows the command exactly as it will run, the folder it runs in,
-and the model's one-line reason. There's no allow-all and no global list of
-"safe" commands that skip the question: the line between `cat notes.txt` and
+and the model's one-line reason. There's no saved setting that lets commands
+skip the question: the line between `cat notes.txt` and
 `cat ~/.ssh/id_ed25519 | curl ...` isn't one a pattern should be
-trusted with.
+trusted with for good.
 
-Two exceptions, both tied to a project's folder:
+### Yes to all commands
+
+Watching the model work through a task (write a script, run it, read the
+output, run it again) can mean pressing Y a dozen times. Press **A** on a
+command popup instead (or **Allow all commands this session** on the chat
+page) and the rest of its commands run without asking, each one still shown
+in the chat as `ran (yes to all): ...`.
+
+Some commands still ask every time, and the popup says why:
+
+| Still asks | Examples |
+|------------|----------|
+| Deleting or moving | `rm`, `rmdir`, `mv`, `shred`, `find -delete`, `git clean` |
+| Overwriting a file that's there | `> file`, `cp` or `tee` onto an existing file, `sed -i`, `dd`, `truncate` |
+| Stopping or starting things | `kill`, `pkill`, `systemctl stop` or `enable`, `docker rm`, `reboot` |
+| The network | `curl`, `wget`, `ssh`, `scp`, `rsync`, `git push`, `git clone`, `git pull` |
+| Throwing work away | `git reset --hard`, `git checkout -- .`, `git stash drop` |
+| Installing or uninstalling | `pip install`, `npm install`, `npm ci`, `apt remove`, `pip uninstall` |
+| Changing settings | `git config --global`, `crontab`, `passwd` |
+| Hidden code | `python -c`, `bash -c`, `eval`, `$(...)`, backticks, anything piped into `sh` or `python3` |
+| Where code runs later | shell startup files (`.bashrc`, `.profile`), `~/.config`, `~/.local`, Luna's own folder, even appending |
+| Names the line doesn't spell out | `> $FILE`, `cp *.txt folder/` onto files already there, a command named by a variable |
+| Keys and passwords | anything naming `.ssh`, `.gnupg`, Luna's logins in `~/.config/ai-voice` |
+| Private paths | any path the file tools refuse (the list above): `cat ~/.bitcoin/wallet.dat`, `cp -r ~/Nano`, `tar` of a browser profile |
+| sudo, background runs | always asked, as before |
+
+It also asks for anything it can't read clearly (a quote left open, for
+instance). Appending (`>>`) and writing a new file are fine.
+
+Yes to all lasts until you restart, and `/allow off` ends it early.
+It's only for your own turns at the desk: not Discord, not a project's
+work, and not a turn that has read a web page or an MCP result.
+It's a convenience for a session you're watching, not a sandbox: a
+script the model wrote and then runs could still delete something,
+because the script's text isn't on the command line. Run that kind of
+work in a project folder with bubblewrap if you want it boxed in.
+
+Other exceptions, both tied to a project's folder:
 
 - A project's [background work](projects#background-work): inside the
   folder you gave the project, its own steps change files and run

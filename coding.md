@@ -60,6 +60,7 @@ tools give it a map instead:
 | `find_definition` | Where a name is defined |
 | `find_references` | Every place a name is used |
 | `check_code` | The errors in a file, before anything runs |
+| `try_page` | What a web page or game actually does when it runs (below) |
 
 With a language server installed (pyright, typescript-language-server,
 rust-analyzer, gopls, clangd and others), the answers come from the
@@ -69,6 +70,35 @@ every file a coding turn writes comes back with the errors the server now
 sees in it, so a mistake is caught in the same step. Without one, the
 tools fall back to Python's parser, ctags or patterns, and say so.
 [The list of servers](projects#finding-the-way-around-code).
+
+### Trying a page for real
+
+A web page or game can pass every syntax check and still not work: a
+game whose loop never starts doesn't throw an error, it just sits there.
+`try_page` opens a page from the project in a headless browser, does a
+few steps, and says what happened:
+
+```
+try_page  page: game.html
+          steps: ["hold ArrowRight 1000", "press Space"]
+          watch: ["player.x", "score"]
+          expect: ["player.x > 60"]
+```
+
+It answers with the errors thrown, console errors, files that didn't
+load, each watched value before and after the steps, whether each expect
+held, and a before/after screenshot side by side, which the model sees
+the same way it sees `look_at_screen` (when the model can take images).
+Steps are `hold <key> <ms>`, `press <key>`, `click <#id or x,y>`,
+`type <text>` and `wait <ms>`. A page can be a file in the project or
+`http://localhost:<port>/` from a dev server. Nothing outside the
+machine is loaded: every other request is blocked and listed.
+
+It's an optional extra: run the installer again and pick **browser**
+(Python's playwright and its headless Chromium, about 150 MB, the same
+on Linux, Windows and macOS). Without it `try_page` isn't offered, and
+the tools pane says how to add it. A project can also keep page tests
+that run with its check: [Page tests](projects#page-tests).
 
 ## 4. A plan you can see
 
@@ -93,7 +123,9 @@ its card on the Projects page: a click ticks or unticks a step, and
   check runs. A failure goes back to it to fix, twice at most.
 - **Background steps are undone when they break things.** A step that
   turns a passing check into a failing one is rolled back before the next
-  one starts, and the log says why.
+  one starts, and the log says why. Before it is, the check runs once more
+  without the step's changes: if it fails anyway, the step didn't break it,
+  so its work is kept and the next step sees the real failure.
 - **What it may do without asking.** Every file change and command asks
   first, which on a coding job is a popup for every edit and every test
   run. The **Allowed** tab sets what doesn't: file changes in the folder,
@@ -125,8 +157,12 @@ looks for what a good reviewer catches:
 In the chat, what it finds goes back to the turn once, to fix or to
 explain why it's fine. In background work, a project that says it's done
 stays active until the problems are dealt with: they go in its log and
-the first one becomes the next step. Here it caught a skipped test that
-let "done" pass the check:
+the first one becomes the next step. The next review sees what it found
+and what the model said about it since, so an answered point isn't raised
+again for nothing; if it repeats the same findings anyway, the work is
+done and the disagreement goes in the log for you to judge, instead of
+looping until the steps run out. Here it caught a skipped test that let
+"done" pass the check:
 
 ![The site game log: found, marked done but a second look at the whole change found the level 3 exit test skipped with it.skip and a console.log left in update(). Below it the earlier entries: level 3 and the double jump, the decision to keep jump(), and a step undone because renaming jump broke the check](https://luna.imbored.me/assets/images/coding-log.png)
 
