@@ -28,7 +28,7 @@ Everything the README only touches on, one subject per page, grouped the way the
 - [Alternative replies](branching): branching a reply from a low-probability word, and the self-copy flag
 - [Learning from past turns](learning): lessons, episodes, fact cleanup, calibration
 - [Skills (recipes)](skills): saved steps of jobs that worked, and a walkthrough turning a script of yours into "check vm health"
-- [Training walkthrough](training): step by step, in plain words: patches, styles and corpora, where to run them, what to type, how to tell it worked
+- [Training walkthrough](training): step by step, in plain words: teaching it to say no, patches, styles and corpora, where to run them, what to type, how to tell it worked
 - [Patches](patches) (experimental): collecting examples, training a patch (LoRA) for the chat model, on the model server too, loading it, changing models
 - [Training on a corpus](corpus) (experimental): keep training the model on any text you choose (code, docs, books), as an adapter, merged into a new model, or every weight
 - [The eval set](eval): your own history as a test: score a model, a patch or a setting on real moments, and compare runs item by item
