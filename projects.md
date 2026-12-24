@@ -346,7 +346,17 @@ minutes), the worker (`mind/worker.py`) runs one step at a time:
 2. **One turn** with the file tools, `search_files`, `run_command` and
    `update_project`, up to `self.work_rounds` tool rounds. The step is
    told to read before it changes anything, keep what already works, and
-   log what it tried and the next step.
+   log what it tried and the next step. A next step you set (the Edit form,
+   a "next" note on the Logs tab), or one the harness set (a failing test to
+   fix, what a review found), comes before its own plan: the step is told to
+   do it first and rewrite the plan if it no longer fits. Once the step sets
+   its own next step, its plan leads again. A step that ends without writing anything
+   down (out of tool rounds or time, usually) gets a note written for it:
+   the end of its last thought that led to a tool call (a final round with
+   no call is where a small model drifts off topic, so it's left out) and
+   the last few things it did ("Ended
+   before writing notes. Last thought: ... Last did: read_file(game.js)"),
+   so the next step picks up where it got to instead of starting over.
 3. **The check runs.** Any command that exits 0 when the work is still
    fine: tests, a build, `node --check game.js`, `python -m py_compile
    *.py`.
@@ -356,14 +366,20 @@ minutes), the worker (`mind/worker.py`) runs one step at a time:
    the log says why, so the next step sees it. If it still fails, the step
    didn't break it (the last pass was stale: a page test that was skipped
    then runs now, or something outside the folder changed), so its changes
-   are kept and the next step is shown the failure. Already failing: the
+   are kept and the next step is shown the failure. When a step is undone, the next
+   step is shown what its change was (the diff, cut to a few thousand
+   characters) and why the check failed, so it can do it differently
+   instead of trying the same thing again; after that step it's dropped. Already failing: the
    change is kept to build on. A step that changed no files is never undone.
    A step that adds or changes tests (a `tests/` folder, `test_*.py`,
    `*.test.js`, `tests/pages.json`...) and fails only on those is kept too:
    the check runs once more with the tests as they were, and if those still
    pass, the new test caught a real bug. The fix that came with it stays, the
-   failing test becomes the next step, and the log says so. Breaking a test
-   that was already there, or the check's own script, is still undone.
+   failing test becomes the next step, and the log says so. A new page test
+   written so it can never run (a step try_page has no word for, like
+   `release Space`) is kept too, but then the test is next, not the code.
+   Breaking a test that was already there, or the check's own script, is
+   still undone.
    A stuck step is offered help from outside, both ways side by side and
    neither ordered: look it up (`web_search`, then `read_page` on the best
    result) or, when [asking](ask) is set up, ask a bigger model (up to
@@ -459,8 +475,10 @@ after the check command, whatever the check is:
 A page passes when nothing is thrown, no console error shows, every
 file it links loads, every step runs and every expect is true; a page
 with only `"page"` just has to load cleanly. A failure fails the check,
-with what went wrong; the last line sums it up (`page tests: 1 of 2
-failed: game.html (player.x > 60: NO)`), and that's the line the card
+with what went wrong; the last line sums it up with the first thing that
+went wrong on each failing page (`page tests: 1 of 2 failed: game.html
+(player.x > 60: NO)`; a step that couldn't run is named before the expects
+after it), and that's the line the card
 and the work log show as the last check. Requests off the machine are blocked and listed,
 but don't fail it. A work step is told it can add tests here, and to use
 `try_page` itself; without the extra, the tests are skipped with a note
@@ -470,8 +488,13 @@ it doesn't claim it looked.
 ### The workspace
 
 Inside the project's folder, file changes and commands don't ask: nobody
-is there to answer. Everything outside it asks as usual (and with nobody
-there, that's a no).
+is there to answer. Outside it, nothing happens: reading or changing a file
+there, a command that can't run boxed in to the folder, a web search after
+something outside was read. Nothing pops up either, since nobody is there
+to answer it. It's refused on the spot, the step is told why and what to
+do instead ("it's outside your project folder; work with the files inside
+it"), and the log says what was refused. A relative path in a step
+(`tests/pages.json`) means the project's folder.
 
 - The folder has to be under `~`, not `~` itself, not overlapping the
   harness's own folder, and not `~/.config`, `~/.local`, `~/bin` or the
