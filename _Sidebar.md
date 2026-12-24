@@ -9,6 +9,7 @@
 - [What it runs on](parts)
 - [Configuration](configuration)
 - [Controls and voice](controls)
+- [Speech servers](speech-servers)
 
 **The harness**
 
