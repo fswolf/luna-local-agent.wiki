@@ -823,7 +823,7 @@ stream.
 
 **Outfits** are whole changes of clothes in the same model: the everyday
 clothes, and a **nightgown** on both human models (`human.vrm` and `sora.vrm`).
-The nightgown is a sheer lavender slip over the underwear, with its own spring
+The nightgown is a sheer slip over the underwear, in a colour that goes with the underwear set (each set in `outfits.json` has a `nightgown` picture next to its bra and panties, and the default white set's is in the model), with its own spring
 bones so the skirt sways and swings when the avatar moves (colliders on the
 thighs, calves and hips keep it off the legs). Only the outfit being worn
 counts: changing into the nightgown takes the everyday clothes off and puts the
@@ -846,7 +846,10 @@ Change outfits in the pose studio's Clothes tab (**outfit**), the debug panel,
 "put on your nightgown" goes through `change_outfit`, which changes on screen
 (turned away, the same move as a set change), and "get dressed" puts the
 everyday clothes back on. The situation line says "Wearing: your nightgown"
-while it's on. The Blender file it was made in is
+while it's on. In free time the model picks what to wear itself: its everyday
+clothes, the nightgown, and while it's in the mood (never on stream) the
+nightgown with nothing under it or just the underwear, with the nightgown
+suiting the evening and early morning ([Learning](learning#free-time-what-the-model-picks)). The Blender file it was made in is
 `portrait/source/assets/Nightgown/nightgown.blend`.
 
 | How | Example |
